@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './NavBar.css';
 
 // Education has no link of its own, because a seventh doesn't fit on a phone. It
-// comes right after Experience.
+// comes right after About.
 const SECTIONS = ['about', 'experience', 'skills', 'projects', 'achievements', 'contact'];
 
 // The section being read is the last one whose top has passed the upper part
