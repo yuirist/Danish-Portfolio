@@ -3,9 +3,11 @@ import './Projects.css';
 import ProjectCard from '../components/ProjectCard';
 import orthoqImage from '../assets/orthoqqq.jpg';
 import vintradeImage from '../assets/vintrade.jpg';
+import juneParcelImage from '../assets/juneparcel.webp';
 import yuiristImage from '../assets/yuirist.png';
 
-// imageColor is the background colour of the screenshot itself.
+// imageColor is the background colour of the screenshot itself, or the colour to
+// show behind a screenshot that has no background.
 // link is optional: { label, url }.
 const projects = [
   {
@@ -35,6 +37,20 @@ const projects = [
       'Tested the full system so second-hand deals stay quick and safe',
     ],
     stack: ['Flutter', 'Firebase', 'Mobile Development', 'UI/UX Design'],
+  },
+  {
+    image: juneParcelImage,
+    imageAlt: 'Four June’s Parcel screens: empty list, adding a parcel, parcel details and a filtered list',
+    imageColor: '#d48ca3',
+    name: 'June’s Parcel',
+    summary: 'A web app that keeps orders from TikTok, Shopee and other online shops in one place, so shoppers don’t miss a delivery.',
+    points: [
+      'Helped develop a progressive web app (PWA) where shoppers record orders and update each parcel’s status',
+      'Helped build search by item name or parcel number, with shop and status filters that work together',
+      'Stored order records and photos separately, and kept them linked during backup and recovery',
+      'Used automated tests to check that parcel numbers stay correct after a deletion or a restored backup',
+    ],
+    stack: ['JavaScript', 'HTML5', 'CSS', 'PWA', 'IndexedDB'],
   },
   {
     image: yuiristImage,
