@@ -4,6 +4,7 @@ import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import Hero from './pages/Hero';
 import About from './pages/About';
+import Education from './pages/Education';
 import Skills from './pages/Skills';
 import Projects from './pages/Projects';
 import Achievements from './pages/Achievements';
@@ -16,6 +17,7 @@ const App = () => (
     <main>
       <Hero />
       <About />
+      <Education />
       <Skills />
       <Projects />
       <Achievements />
