@@ -7,10 +7,6 @@ const work = [
     text: 'Built a check that runs when the app opens. If an update is required, users see a screen that takes them to the app store.',
   },
   {
-    title: 'API migration',
-    text: 'Moved five membership apps to a new API server and tested each one, so existing features kept working.',
-  },
-  {
     title: 'Build script',
     text: 'Wrote a Dart script so every APK, AAB and iOS build is made the same way. It asks for the build type and environment, then uses the matching env file.',
   },
@@ -21,10 +17,6 @@ const work = [
   {
     title: 'Buy Again',
     text: 'My own initiative for an e-commerce app: a button on the order page that puts past items back in the cart, so customers don’t have to search for each one.',
-  },
-  {
-    title: 'Other work',
-    text: 'Added price labels that businesses can change, let guest members redeem reward points, fixed bugs and improved layouts across several apps.',
   },
 ];
 
