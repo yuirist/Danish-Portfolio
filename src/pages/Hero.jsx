@@ -10,12 +10,16 @@ const Hero = () => (
         <h1>
           <span>Hi, I&apos;m Danish.</span>
           {' '}
-          I build mobile apps, design interfaces and edit video.
+          <span>I build</span>
+          {' '}
+          <span>mobile apps</span>
+          {' '}
+          <span>with Flutter.</span>
         </h1>
         <p className="lead muted">
-          I bring ideas to life through clean, reliable code and user-friendly
-          design. I enjoy new challenges and working with others to deliver
-          great results.
+          I&apos;m a Mobile Developer Intern at XeerSoft, where I develop and
+          maintain client apps for e-commerce, loyalty, inventory and employee
+          attendance.
         </p>
         <div className="hero-actions">
           <a className="button button-main" href="#projects">See my projects</a>

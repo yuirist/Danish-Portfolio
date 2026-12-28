@@ -2,15 +2,11 @@ import React from 'react';
 import './About.css';
 
 const softSkills = [
-  'Critical thinking',
-  'Communication',
-  'Teamwork',
-  'Collaboration',
-  'Creativity',
   'Leadership',
+  'Teamwork',
+  'Communication',
   'Problem solving',
   'Time management',
-  'Emotional intelligence',
   'Adaptability',
 ];
 
@@ -19,10 +15,14 @@ const About = () => (
     <h2>About</h2>
     <div>
       <p className="lead">
-        I&apos;m a Computer Science (Web Technology) graduate from Universiti
-        Tun Hussein Onn Malaysia (UTHM). I&apos;m passionate about mobile app
-        development, UI/UX design, video editing and content creation, and I
-        focus on seamless digital experiences and engaging visual stories.
+        I&apos;m a software developer focused on Flutter, mobile apps, web
+        technologies and AI-powered features. I&apos;m studying Computer
+        Science (Web Technology) at Universiti Tun Hussein Onn Malaysia (UTHM).
+      </p>
+      <p className="about-more muted">
+        For my final-year project, I built OrthoQ, a clinic appointment app
+        with a chatbot that uses Google Gemini. I also design interfaces, edit
+        videos and play fingerstyle guitar on my YouTube channel, Yuirist.
       </p>
       <h3 className="soft-skills-title">Soft skills</h3>
       <ul className="soft-skills">
