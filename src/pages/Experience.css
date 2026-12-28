@@ -11,30 +11,95 @@
 .experience-work {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem var(--space-s);
-  margin-top: 2.5rem;
-}
-
-.experience-work li {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+  gap: 3rem var(--space-s);
+  margin-top: 3.5rem;
 }
 
 .experience-work h4 {
   margin: 0 0 0.375rem;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 600;
+}
+
+.experience-text-only {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.experience-media {
+  display: flex;
+  justify-content: center;
+  height: 30rem;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #14110f;
+}
+
+/* The phone runs out of the panel at the bottom, so its screen can be bigger. */
+.experience-phone {
+  padding-top: 2rem;
+}
+
+.experience-phone img {
+  width: 15.5rem;
+}
+
+.experience-steps {
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  padding-inline: 1.25rem;
+}
+
+.experience-steps div {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.experience-steps img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* A guitar string with a dot at each end, from one step to the next. */
+.experience-steps div + div::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 7px);
+  left: calc(50% - 7px);
+  width: 14px;
+  height: calc(2.5rem + 14px);
+  background:
+    radial-gradient(circle at 50% 7px, var(--amber) 6.5px, transparent 7px),
+    radial-gradient(circle at 50% calc(100% - 7px), var(--amber) 6.5px, transparent 7px),
+    linear-gradient(var(--bronze), var(--bronze)) center / 2px 100% no-repeat;
+}
+
+@media (width <= 960px) {
+  .experience-work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
 }
 
 @media (width <= 760px) {
   .experience-role {
     font-size: 1.625rem;
   }
-}
 
-@media (width <= 960px) {
   .experience-work {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .experience-media {
+    height: 27rem;
+  }
+
+  .experience-phone img {
+    width: 14rem;
   }
 }
