@@ -9,7 +9,7 @@ import yuiristImage from '../assets/yuirist.png';
 
 // imageColor is the background colour of the screenshot itself, or the colour to
 // show behind a screenshot that has no background.
-// link is optional: { label, url }.
+// links is optional: a list of { label, url }, shown as buttons.
 const projects = [
   {
     image: orthoqImage,
@@ -79,7 +79,10 @@ const projects = [
       'Built an audience through consistent, creative videos',
     ],
     stack: ['Video Editing', 'Audio Production', 'Content Strategy', 'Personal Branding'],
-    link: { label: 'Watch on YouTube', url: 'https://www.youtube.com/@Yuirist' },
+    links: [
+      { label: 'Watch on YouTube', url: 'https://www.youtube.com/@Yuirist' },
+      { label: 'Yuirist Link', url: 'https://yuirist.vercel.app/' },
+    ],
   },
 ];
 

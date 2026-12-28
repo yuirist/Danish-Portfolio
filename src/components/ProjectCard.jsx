@@ -2,7 +2,7 @@ import React from 'react';
 import './ProjectCard.css';
 
 const ProjectCard = ({
-  image, imageAlt, imageColor, name, summary, points, stack, link,
+  image, imageAlt, imageColor, name, summary, points, stack, links,
 }) => (
   <article className="project">
     <div className="project-image" style={{ backgroundColor: imageColor }}>
@@ -17,8 +17,12 @@ const ProjectCard = ({
       <ul className="project-stack" aria-label="Skills used">
         {stack.map((skill) => <li key={skill}>{skill}</li>)}
       </ul>
-      {link && (
-        <a className="button" href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+      {links && (
+        <div className="project-links">
+          {links.map(({ label, url }) => (
+            <a key={url} className="button" href={url} target="_blank" rel="noreferrer">{label}</a>
+          ))}
+        </div>
       )}
     </div>
   </article>
