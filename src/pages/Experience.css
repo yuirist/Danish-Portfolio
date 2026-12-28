@@ -11,8 +11,8 @@
 .experience-work {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3.5rem var(--space-s);
-  margin-top: 3.5rem;
+  gap: 3rem var(--space-s);
+  margin-top: 3rem;
 }
 
 .experience-work h4 {
@@ -21,12 +21,16 @@
   font-weight: 600;
 }
 
+/* Every point has a panel of the same size, so the grid lines up. */
 .experience-media {
+  --link: 2rem;
+
   display: flex;
-  justify-content: center;
-  height: 30rem;
+  align-items: center;
+  gap: var(--link);
+  height: 23rem;
   margin-bottom: 1.25rem;
-  overflow: hidden;
+  padding-inline: 1rem;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: #14110f;
@@ -36,81 +40,87 @@
   position: relative;
 }
 
+.experience-media img {
+  width: 100%;
+}
+
 /* The links between pictures are guitar strings with a dot at each end. */
 .experience-media div + div::before {
   content: "";
   position: absolute;
 }
 
-/* One phone. It runs out of the panel at the bottom, so its screen can be bigger. */
-.experience-phone .experience-media {
-  padding-top: 2rem;
-}
-
-.experience-phone img {
-  width: 15.5rem;
-}
-
-/* Terminal windows from top to bottom. */
-.experience-steps .experience-media {
+.experience-terminals {
   flex-direction: column;
-  align-items: center;
-  gap: 2.5rem;
-  padding-inline: 1.25rem;
+  justify-content: center;
 }
 
-.experience-steps .experience-media div {
+.experience-terminals div {
   width: 100%;
-  max-width: 24rem;
+  max-width: 18.5rem;
 }
 
-.experience-steps img {
-  width: 100%;
+.experience-terminals img {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
-.experience-steps .experience-media div + div::before {
-  bottom: calc(100% - 7px);
-  left: calc(50% - 7px);
-  width: 14px;
-  height: calc(2.5rem + 14px);
+.experience-terminals div + div::before {
+  bottom: calc(100% - 5px);
+  left: calc(50% - 5px);
+  width: 10px;
+  height: calc(var(--link) + 10px);
   background:
-    radial-gradient(circle at 50% 7px, var(--amber) 6.5px, transparent 7px),
-    radial-gradient(circle at 50% calc(100% - 7px), var(--amber) 6.5px, transparent 7px),
+    radial-gradient(circle at 50% 5px, var(--amber) 4.5px, transparent 5px),
+    radial-gradient(circle at 50% calc(100% - 5px), var(--amber) 4.5px, transparent 5px),
     linear-gradient(var(--bronze), var(--bronze)) center / 2px 100% no-repeat;
 }
 
-/* Phones from left to right. They hang from the top of the panel, so only the
-   part of the screen that matters is shown. */
-.experience-flow {
-  grid-column: 1 / -1;
+/* Phones keep one size and only shrink when three don't fit. */
+.experience-phones div {
+  flex: 0 1 9.75rem;
 }
 
-.experience-flow .experience-media {
-  gap: var(--space-m);
-  height: auto;
-  padding: 0 1.5rem 2rem;
+/* Centred with margins, so the first phone can still be reached when they
+   don't all fit and the panel scrolls. */
+.experience-phones div:first-child {
+  margin-left: auto;
 }
 
-.experience-flow .experience-media div {
-  flex: 0 1 20rem;
+.experience-phones div:last-child {
+  margin-right: auto;
 }
 
-.experience-flow img {
-  width: 100%;
-  aspect-ratio: 200 / 233;
+.experience-phones img {
+  aspect-ratio: 25 / 51;
 }
 
-.experience-flow .experience-media div + div::before {
-  top: 45%;
-  right: calc(100% - 7px);
-  width: calc(var(--space-m) + 14px);
-  height: 14px;
+.experience-phones div + div::before {
+  top: calc(50% - 5px);
+  right: calc(100% - 5px);
+  width: calc(var(--link) + 10px);
+  height: 10px;
   background:
-    radial-gradient(circle at 7px 50%, var(--amber) 6.5px, transparent 7px),
-    radial-gradient(circle at calc(100% - 7px) 50%, var(--amber) 6.5px, transparent 7px),
+    radial-gradient(circle at 5px 50%, var(--amber) 4.5px, transparent 5px),
+    radial-gradient(circle at calc(100% - 5px) 50%, var(--amber) 4.5px, transparent 5px),
     linear-gradient(var(--bronze), var(--bronze)) center / 100% 2px no-repeat;
+}
+
+/* Small laptops: everything a bit smaller, so three phones still match the rest. */
+@media (960px < width <= 1200px) {
+  .experience-media {
+    --link: 1.5rem;
+
+    height: 20.5rem;
+  }
+
+  .experience-terminals div {
+    max-width: 17rem;
+  }
+
+  .experience-phones div {
+    flex-basis: 8rem;
+  }
 }
 
 @media (width <= 960px) {
@@ -129,24 +139,16 @@
     margin-top: 2.5rem;
   }
 
-  .experience-media {
-    height: 27rem;
-  }
+  /* Two phones fit next to each other. Swipe sideways to see a third one. */
+  .experience-phones {
+    --link: 1.5rem;
 
-  .experience-phone img {
-    width: 14rem;
-  }
-
-  /* Swipe sideways to see the next phone. */
-  .experience-flow .experience-media {
-    justify-content: flex-start;
+    height: 20.5rem;
     overflow-x: auto;
-    padding-inline: 1.25rem;
-    scroll-snap-type: x proximity;
+    padding-inline: 0.5rem;
   }
 
-  .experience-flow .experience-media div {
-    flex: 0 0 15rem;
-    scroll-snap-align: center;
+  .experience-phones div {
+    flex: 0 0 8.5rem;
   }
 }
