@@ -3,28 +3,28 @@ import './Experience.css';
 
 const work = [
   {
+    title: 'Force app update',
+    text: 'Built a check that runs when the app opens. If an update is required, users see a screen that takes them to the app store.',
+  },
+  {
     title: 'API migration',
     text: 'Moved five membership apps to a new API server and tested each one, so existing features kept working.',
   },
   {
-    title: 'Email OTP',
-    text: 'Added email as an alternative to SMS for sign-up and password reset, and a password check when users change their email address.',
+    title: 'Build script',
+    text: 'Wrote a Dart script so every APK, AAB and iOS build is made the same way. It asks for the build type and environment, then uses the matching env file.',
   },
   {
-    title: 'App update check',
-    text: 'Built a feature that checks the app version when it opens and sends users to the app store if they need to update.',
+    title: 'OTP by email',
+    text: 'Added email as a second way to get the OTP in an e-commerce app, so users can still sign up or reset a password when the SMS doesn’t arrive.',
   },
   {
-    title: 'Inventory labels',
-    text: 'Added product price labels that each business can change to fit its needs.',
+    title: 'Buy Again',
+    text: 'My own initiative for an e-commerce app: a button on the order page that puts past items back in the cart, so customers don’t have to search for each one.',
   },
   {
-    title: 'Loyalty points for guests',
-    text: 'Made it possible for guest members to redeem reward points in an e-commerce app.',
-  },
-  {
-    title: 'Bug fixes and UI',
-    text: 'Fixed reported bugs and improved layouts, fonts and the way information is shown across several apps.',
+    title: 'Other work',
+    text: 'Added price labels that businesses can change, let guest members redeem reward points, fixed bugs and improved layouts across several apps.',
   },
 ];
 

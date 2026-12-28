@@ -32,7 +32,7 @@
   }
 }
 
-@media (width <= 560px) {
+@media (width <= 960px) {
   .experience-work {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
