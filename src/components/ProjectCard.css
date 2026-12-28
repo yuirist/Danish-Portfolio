@@ -16,8 +16,11 @@
   transition: filter 0.4s;
 }
 
+/* The fixed shape keeps the page from jumping while the screenshots load. */
 .project-image img {
   width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
   transition: transform 0.5s ease-out;
 }
 

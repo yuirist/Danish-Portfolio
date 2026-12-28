@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1rem;
   height: var(--header);
   padding-inline: max(var(--gutter), (100% - 75rem) / 2);
   background: rgb(0 0 0 / 85%);

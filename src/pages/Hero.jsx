@@ -1,7 +1,7 @@
 import React from 'react';
 import './Hero.css';
 import Strings from '../components/Strings';
-import Portrait from '../assets/danish-profile.jpg';
+import Portrait from '../assets/danish-guitar.webp';
 
 const Hero = () => (
   <section className="hero" id="home">
@@ -23,9 +23,7 @@ const Hero = () => (
         </div>
       </div>
       <div className="portrait">
-        <div className="portrait-photo">
-          <img src={Portrait} alt="Danish Jamari, smiling, in a dark suit and tie" />
-        </div>
+        <img src={Portrait} alt="Danish Jamari in a navy fleece jacket, holding up a bright blue guitar" />
       </div>
     </div>
     <Strings />
