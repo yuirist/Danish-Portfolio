@@ -1,159 +1,96 @@
-nav {
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #fff;
-  position: fixed;
-  top: 0;
-  background-color: transparent;
-  width: 100%;
-  z-index: 99;
-  padding: 0 0 0 10%;
+  gap: 2rem;
+  height: var(--header);
+  padding-inline: max(var(--gutter), (100% - 75rem) / 2);
+  background: rgb(0 0 0 / 85%);
+  backdrop-filter: blur(12px);
 }
 
-.scrolled {
-  backdrop-filter: blur(5px);
-}
-
-.menu {
-  display: flex;
-  margin-right: 20%;
-}
-
-.menu > li {
-  padding: 0 0.75rem;
-  font-size: 1.2rem;
+.site-name {
+  font-family: var(--display);
+  font-size: 1.0625rem;
   font-weight: 600;
-}
-
-.tophead > h1 {
-  display: flex;
-}
-
-.name-logo {
-  font-family: 'Space Mono', monospace;
-  font-size: 1.3em;
-}
-
-.blink {
-  height: 2rem;
-  width: 15px;
-  animation: blink 0.5s step-end infinite alternate;
   white-space: nowrap;
-  overflow: hidden;
-  border-bottom: 3px solid white;
-  display: block;
 }
 
-.logo-image {
-  height: 4rem;
-  width: 4rem;
+.site-nav ul {
+  display: flex;
+  gap: var(--space-s);
 }
 
-@keyframes blink {
-  50% {
-    border-color: transparent;
-  }
+.site-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 3rem;
+  color: var(--muted);
+  text-transform: capitalize;
+  transition: color 0.2s;
 }
 
-.menu-btn {
-  display: none;
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.5rem;
+  height: 2px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease-out;
 }
 
-.scroll-to-top {
-  position: fixed;
-  bottom: 3%;
-  right: 3%;
-  display: none;
+.site-nav a:hover,
+.site-nav a[aria-current] {
+  color: var(--ivory);
 }
 
-/* for mobile and tablet devices */
+.site-nav a[aria-current]::after {
+  transform: none;
+}
 
-@media only screen and (max-width: 768px) {
-  nav {
-    padding: 5% 0 0 5%;
-    flex-direction: column;
-    align-items: flex-start;
+/* On phones the links become a tab bar at the bottom, like in a mobile app. */
+@media (width <= 760px) {
+  .site-header {
     position: static;
-    background: transparent;
-    backdrop-filter: blur(0);
-    width: auto;
+    height: 4rem;
+    background: none;
+    backdrop-filter: none;
   }
 
-  .menu {
-    margin: 40% 15% !important;
-    padding: 0;
-    transition: transform 0.5s ease-in-out;
-    display: none;
-  }
-
-  .menu > li {
-    font-size: 1.5rem;
-    padding: 0;
-  }
-
-  .tophead > h1 {
-    margin: 0;
-    display: flex;
-  }
-
-  .name-logo {
-    font-size: 1.2em;
-  }
-
-  .blink {
-    height: 1.8rem;
-  }
-
-  .tophead {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .menu-btn {
-    display: block;
-    background-image: url('../assets/equal.png');
-    width: 25px;
-    height: 25px;
-    background-size: cover;
-    margin-right: 5%;
-  }
-
-  .opened-btn {
-    background-image: url('../assets/close.png');
-    width: 25px;
-    height: 25px;
-    margin-right: 10%;
-  }
-
-  .open {
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-  }
-
-  .nav-open {
-    transition: all 0.3s ease-in-out;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(10px);
-    height: 110vh;
+  .site-nav {
     position: fixed;
-    width: 100%;
-    justify-content: flex-start;
+    inset: auto 0 0;
+    z-index: 10;
+    padding-bottom: var(--safe-bottom);
+    border-top: 1px solid var(--line);
+    background: var(--black);
   }
 
-  .scroll-true {
-    z-index: 99;
-    background-color: #fff;
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    display: flex;
+  .site-nav ul {
+    justify-content: space-between;
+    gap: 0;
+    padding-inline: 0.5rem;
+  }
+
+  .site-nav a {
+    height: 3.5rem;
+    padding-inline: 0.3rem;
+    font-size: 0.9375rem;
+  }
+
+  .site-nav a::after {
+    inset: -1px 0.3rem auto;
+  }
+}
+
+@media (width <= 350px) {
+  .site-nav a {
+    font-size: 0.8125rem;
   }
 }

@@ -1,0 +1,26 @@
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: var(--space-l);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.site-footer a {
+  padding-block: 0.75rem;
+}
+
+.site-footer a:hover {
+  color: var(--amber);
+}
+
+/* Leave room for the tab bar. */
+@media (width <= 760px) {
+  .site-footer {
+    margin-bottom: calc(3.5rem + var(--safe-bottom));
+  }
+}

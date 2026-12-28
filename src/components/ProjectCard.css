@@ -1,110 +1,90 @@
-.project-card {
-  background-color: rgb(0, 0, 0);
-  color: white;
-  break-inside: avoid;
-  border-radius: 10px;
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  gap: var(--space-m);
+}
+
+/* The panel has the same colour as the screenshot's own background, so the
+   whole screenshot shows and still fills the panel. It is dimmed a little
+   because light screenshots glare on a black page. */
+.project-image {
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  position: relative;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+  border-radius: 14px;
+  filter: brightness(0.88);
+  transition: filter 0.4s;
 }
 
-.project-card img {
-  transition: all 0.3s;
+.project-image img {
   width: 100%;
-  height: 230px;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  object-fit: cover;
-  display: block;
+  transition: transform 0.5s ease-out;
 }
 
-.project-card:hover img {
-  transform: scale(1.1);
-  filter: brightness(0.3);
+.project:hover .project-image {
+  filter: none;
 }
 
-.project-card p {
-  line-height: 1.5rem;
-  text-align: left;
+.project:hover .project-image img {
+  transform: scale(1.03);
 }
 
-.card-description {
-  padding: 1.2rem 1rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+.project-text {
+  padding-block: 0.5rem;
 }
 
-.card-description h3 {
-  margin: 0 0 0.8rem 0;
-  text-align: left;
+.project-text h3 {
+  font-size: 2rem;
 }
 
-.card-description p {
-  margin: 0;
+.project-text p {
+  margin-top: 0.75rem;
 }
 
-.stacks {
+.project-points {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+.project-points li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.project-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 0.75rem;
+  height: 2px;
+  background: var(--amber);
+}
+
+.project-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 1rem;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
 }
 
-.tech-stack {
-  border-radius: 3px;
+.project-stack li {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  color: var(--muted);
   font-size: 1rem;
-  padding: 0.4rem 0.8rem;
-  color: white;
-  border: 0;
-  cursor: none;
-  background-color: #950740;
 }
 
-.tech-stack:hover {
-  border: none;
-  background-color: #ee4c7c;
-  color: white;
+.project-text .button {
+  margin-top: 1.75rem;
 }
 
-.arrow {
-  position: absolute;
-  rotate: -45deg;
-  font-size: 2.7rem;
-  opacity: 0;
-  -webkit-transform: translate(-50%, -50%);
-  -moz-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
-  -webkit-transition: all 0.3s ease-in-out 0s;
-  -moz-transition: all 0.3s ease-in-out 0s;
-  transition: all 0.3s ease-in-out 0s;
-  color: white;
-}
-
-.project-card:hover .arrow {
-  top: 2%;
-  left: 95.5%;
-  opacity: 0.7;
-  z-index: 55;
-}
-
-@media only screen and (-webkit-min-device-pixel-ratio: 1.3),
-  only screen and (min-resolution: 125dpi) {
-  .project-card p {
-    font-size: 0.9rem;
-  }
-}
-
-/* for mobile and tablet devices */
-
-@media only screen and (max-width: 768px) {
-  .project-card img {
-    height: 200px;
-  }
-
-  .tech-stack {
-    font-size: 0.8rem;
+@media (width <= 1100px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
 }
