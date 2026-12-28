@@ -1,194 +1,20 @@
-.about {
-  padding: 0 10%;
-  display: flex;
-  align-items: flex-start;
-  gap: 4%;
-  margin-bottom: 10%;
+.about-more {
+  margin-top: 1.25rem;
 }
 
-.about-title {
-  margin: 0;
+.soft-skills-title {
+  margin-top: 3rem;
 }
 
-.about-me {
-  width: 46%;
-  position: sticky;
-  top: 15%;
+.soft-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-s);
+  margin-top: 1rem;
+  color: var(--muted);
 }
 
-.about-para {
-  width: 90% !important;
-  margin-bottom: 2rem;
-}
-
-.about-skills {
-  width: 54%;
-  padding: 0 0 0 4%;
-  border-left: 0.2px solid rgba(136, 158, 168, 0.2);
-  margin-left: 0%;
-}
-
-.skills {
-  margin-top: 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  align-items: flex-start;
-}
-
-.skill {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  align-items: center;
-  color: white;
-  width: 120px;
-  text-align: center;
-}
-
-.skill img {
-  width: 40px;
-}
-
-.skill .large-image {
-  width: 120px; /* Adjust the width to your preference */
-  height: 20px; /* Adjust the height to maintain aspect ratio */
-  /* You can adjust the width and height to make the images larger as needed. */
-}
-
-.skill .large-image2 {
-  width: 90px; /* Adjust the width to your preference */
-  height: 20px; /* Adjust the height to maintain aspect ratio */
-  /* You can adjust the width and height to make the images larger as needed. */
-}
-
-.skill .image2 {
-  width: 70px; /* Adjust the width to your preference */
-  height: 70px; /* Adjust the height to maintain aspect ratio */
-  /* You can adjust the width and height to make the images larger as needed. */
-}
-
-.skill-title {
-  color: white;
-  font-size: 2rem;
-  margin: 0 0 1rem 0;
-}
-
-.soft-skill {
-  color: white;
-  font-size: 1.2rem;
-  text-transform: lowercase;
-  border-radius: 50px;
-  margin: 0;
-  font-family: 'Orbit', sans-serif;
-}
-
-@media only screen and (min-width: 900px) and (max-width: 1440px) {
-  .about-skills {
-    padding: 0 0 0 5%;
-    border-left: 0.2px solid rgba(136, 158, 168, 0.2);
-    margin-left: 0%;
-    width: 100% !important;
-  }
-
-  .skills {
-    margin-top: 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2.5rem;
-  }
-
-  .skill {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-    align-items: center;
-    color: white;
-  }
-
-  .skill img {
-    width: 40px;
-  }
-
-  .skill-title {
-    color: white;
-    font-size: 1.3rem;
-    margin-bottom: 1rem;
-  }
-
-  .soft-skill {
-    color: white;
-    font-size: 1rem;
-    text-transform: lowercase;
-    border-radius: 50px;
-    margin: 0;
-    font-family: 'Orbit', sans-serif;
-  }
-}
-
-/* for mobile and tablet devices */
-
-@media only screen and (max-width: 900px) {
-  .about {
-    padding: 5%;
-    flex-direction: column;
-    margin-bottom: 25%;
-  }
-
-  .about-me {
-    position: static;
-    width: 100%;
-  }
-
-  .about-para {
-    width: 100% !important;
-  }
-
-  .about-skills {
-    width: 100%;
-    padding: 0;
-    border-left: 0;
-    margin-top: 12%;
-  }
-
-  .skills {
-    margin-top: 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2.5rem;
-  }
-
-  .skill {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-    align-items: center;
-    color: white;
-  }
-
-  .skill img {
-    width: 35px;
-  }
-
-  .skill p {
-    font-size: 0.75rem;
-  }
-
-  .skill-title {
-    color: white;
-    font-size: 1.3rem;
-    margin-bottom: 1rem;
-  }
-
-  .soft-skill {
-    color: white;
-    font-size: 1rem;
-    text-transform: lowercase;
-    border-radius: 50px;
-    margin: 0;
-    font-family: 'Orbit', sans-serif;
-  }
+.soft-skills li {
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--line);
 }

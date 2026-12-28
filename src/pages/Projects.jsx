@@ -1,64 +1,64 @@
-import React from 'react'
-import './Projects.css'
-import ProjectCard from '../components/ProjectCard'
-import orthoqImage from '../assets/orthoqqq.jpg'
-import vintradeImage from '../assets/vintrade.jpg'
-import yuiristImage from '../assets/yuirist.png'
+import React from 'react';
+import './Projects.css';
+import ProjectCard from '../components/ProjectCard';
+import orthoqImage from '../assets/orthoqqq.jpg';
+import vintradeImage from '../assets/vintrade.jpg';
+import yuiristImage from '../assets/yuirist.png';
 
-const Projects = () => {
-  // Manually define the project data
-  const projectData = [
-    {
-      image_url: orthoqImage,
-      project_name:
-        'OrthoQ: Appointment Booking System for Orthopaedic Outpatient Clinic',
-      description:
-        'Developed a mobile application aimed at improving the efficiency of appointment management within the Orthopaedics Department. Designed a user-friendly and intuitive interface to ensure smooth navigation for patients, staff, and doctors. Implemented key functionalities including doctor selection, referral letter upload, and appointment tracking. Conducted comprehensive testing to ensure reliability, aiming to reduce patient waiting times and improve overall healthcare satisfaction.',
-      tech_stack: ['Flutter', 'Firebase', 'Dart', 'UI/UX Design'],
-      source_link: 'N/A',
-    },
-    {
-      image_url: vintradeImage,
-      project_name:
-        'VINTRADE: Second-Hand Online Marketplace for UTHM Students',
-      description:
-        'Developed VINTRADE, a mobile-first Android application designed to promote sustainable trading practices and enhance student engagement through a personalized and discoverable shopping experience. Designed an intuitive and user-friendly interface tailored specifically to university students’ buying and selling behavior. Implemented core e-commerce functionalities including product listing, search and discovery, and secure data handling using the Flutter framework. Conducted thorough system testing to ensure an efficient, secure, and engaging platform for second-hand transactions within the campus community.',
-      tech_stack: ['Flutter', 'Firebase', 'Mobile Development', 'UI/UX Design'],
-      source_link: 'N/A',
-    },
+// imageColor is the background colour of the screenshot itself.
+// link is optional: { label, url }.
+const projects = [
+  {
+    image: orthoqImage,
+    imageAlt: 'Four OrthoQ screens: patient login, home, choosing a doctor and registration',
+    imageColor: '#b4b4b4',
+    name: 'OrthoQ',
+    summary: 'My final-year project: an appointment app for orthopaedic outpatients, based on the manual booking process at Hospital Kajang.',
+    points: [
+      'Built a chatbot that checks the clinic’s FAQs first, then uses Google Gemini for step-by-step guidance',
+      'Added specialist suggestions from symptoms described in English or Malay, with the reason shown',
+      'Added referral letter upload, real-time doctor availability and rescheduling with staff approval',
+      'Added email updates about rescheduling, and alerts when a doctor is delayed',
+      'Designed and tested an easy-to-use interface for patients, staff and doctors',
+    ],
+    stack: ['Flutter', 'Dart', 'Firebase', 'Google Gemini', 'UI/UX Design'],
+  },
+  {
+    image: vintradeImage,
+    imageAlt: 'Four VINTRADE screens: sign up, product feed, a guitar for sale and creating a listing',
+    imageColor: '#9189c4',
+    name: 'VINTRADE',
+    summary: 'A second-hand marketplace for UTHM students. This mobile-first Android app encourages sustainable trading on campus.',
+    points: [
+      'Designed the interface around how university students buy and sell',
+      'Built product listing, search and discovery, and secure data handling',
+      'Tested the full system so second-hand deals stay quick and safe',
+    ],
+    stack: ['Flutter', 'Firebase', 'Mobile Development', 'UI/UX Design'],
+  },
+  {
+    image: yuiristImage,
+    imageAlt: 'The Yuirist YouTube channel page with four music cover videos',
+    imageColor: '#fff',
+    name: 'YUIRIST',
+    summary: 'My YouTube channel for fingerstyle guitar, with original arrangements of popular songs performed indoors and outdoors.',
+    points: [
+      'Worked with vocalists on cover performances',
+      'Handled everything from planning and recording to editing and uploading',
+      'Built an audience through consistent, creative videos',
+    ],
+    stack: ['Video Editing', 'Audio Production', 'Content Strategy', 'Personal Branding'],
+    link: { label: 'Watch on YouTube', url: 'https://www.youtube.com/@Yuirist' },
+  },
+];
 
-    {
-      image_url: yuiristImage,
-      project_name: 'Content Creator on YouTube: YUIRIST',
-      description:
-        'Ran a YouTube channel under the name "yuirist," creating and publishing fingerstyle guitar content featuring both indoor and outdoor performances. Produced original arrangements of popular songs, showcasing creativity and advanced guitar techniques, while also collaborating with vocalists to deliver engaging cover performances. Managed the full content creation process including planning, recording, editing, and uploading videos, while building audience engagement through consistent content and creative presentation.',
-      tech_stack: [
-        'Video Editing',
-        'Audio Production',
-        'Content Strategy',
-        'Personal Branding',
-      ],
-      source_link: 'N/A',
-    },
-  ]
-
-  return (
-    <div className="projects" id="projects">
-      <h1 className="title projects-title">Featured Projects</h1>
-      <div className="projects-container">
-        {projectData.map((project, id) => (
-          <ProjectCard
-            key={id}
-            image={project.image_url}
-            title={project.project_name}
-            description={project.description}
-            stacks={project.tech_stack}
-            source_link={project.source_link}
-          />
-        ))}
-      </div>
+const Projects = () => (
+  <section className="section wrap" id="projects">
+    <h2>Projects</h2>
+    <div className="project-list">
+      {projects.map((project) => <ProjectCard key={project.name} {...project} />)}
     </div>
-  )
-}
+  </section>
+);
 
-export default Projects
+export default Projects;

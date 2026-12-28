@@ -1,0 +1,46 @@
+.strings-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.strings-svg path {
+  fill: none;
+  transition: stroke 0.9s;
+}
+
+.string-plain {
+  stroke: #9b9189;
+}
+
+.string-wound {
+  stroke: var(--bronze);
+}
+
+.strings-svg .is-ringing {
+  stroke: var(--amber);
+  transition-duration: 0s;
+}
+
+.sound-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 400 1rem/1 var(--body);
+  cursor: pointer;
+}
+
+.sound-button i {
+  width: 1.25rem;
+}
+
+.sound-button:hover {
+  color: var(--amber);
+}

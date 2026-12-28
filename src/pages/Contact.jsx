@@ -1,79 +1,53 @@
-import React,  { useRef }from 'react'
-import './Contact.css'
-import emailjs from "@emailjs/browser";
+import React from 'react';
+import './Contact.css';
 
-import { ToastContainer, toast } from 'react-toastify';
+// Add a line here to show another link, such as GitHub.
+const socials = [
+  {
+    name: 'LinkedIn',
+    handle: 'Danish Jamari',
+    url: 'https://www.linkedin.com/in/muhammad-danish-bin-jamari-608444291/',
+    icon: 'fa-linkedin',
+  },
+  {
+    name: 'YouTube',
+    handle: '@Yuirist',
+    url: 'https://www.youtube.com/@Yuirist',
+    icon: 'fa-youtube',
+  },
+  {
+    name: 'Instagram',
+    handle: '@_dnishj',
+    url: 'https://instagram.com/_dnishj/profilecard/?igsh=bXU3cjkwdHprbWVt',
+    icon: 'fa-instagram',
+  },
+];
 
-import 'react-toastify/dist/ReactToastify.css';
-const Contact = () => {
- 
-  const notify = () => toast("Wow so easy !");
-    const form = useRef();
-  
-    const sendEmail = (e) => {
-      e.preventDefault();
-  
-      emailjs
-        .sendForm(
-          "service_nnumsqs","template_nlqzrsa",
-          form.current,
-          "L1nXwHkN6KpTJN_Uv"
-        )
-        .then(
-          (result) => {
-            <ToastContainer />
-            console.log(result.text);
-            console.log("message sent");
-          },
-          (error) => {
-            console.log(error.text);
-          }
-        );
-    };
-
-  return(
-  <div className="contact" id="contact">
-    <div className="footer-left">
-      <h1>
-        Thank You
-      </h1>
-
-      <p className="footer-text" style={{marginTop:"150px"}}>&copy; 2026 Danish Jamari</p>
+const Contact = () => (
+  <section className="section wrap" id="contact">
+    <h2 className="contact-title">Let&apos;s build something together.</h2>
+    <div className="contact-body">
+      <p className="lead">
+        I&apos;m always interested in multimedia, video editing, mobile
+        development, Flutter, UI/UX design and content creation.
+      </p>
+      <ul className="contact-links">
+        {socials.map(({
+          name, handle, url, icon,
+        }) => (
+          <li key={name}>
+            <a href={url} target="_blank" rel="noreferrer">
+              <i className={`fa-brands ${icon}`} aria-hidden="true" />
+              <span>{name}</span>
+              {' '}
+              <span className="muted">{handle}</span>
+              <i className="fa-solid fa-arrow-right contact-arrow" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
-    <div className="footer-right">
-      <h3>I'M ALWAYS INTERESTED ABOUT</h3>
-      <div className="interests">
-        <p>Multimedia</p>
-        <p>Video Editing</p>
-        <p>Mobile Development</p>
-        <p>Flutter</p>
-        <p>UI/UX Design</p>
-        <p>Content Creating</p>
-      </div>
+  </section>
+);
 
-      <hr />
-
-      <div className="social-icons">
-        <a
-          href="http://www.youtube.com/@Yuirist"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <i className="fa-brands fa-youtube" />
-        </a>
-        <a
-          href="https://instagram.com/_dnishj/profilecard/?igsh=bXU3cjkwdHprbWVt"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <i className="fa-brands fa-instagram" />
-        </a>
-      </div>
-
-      <hr />
-    </div>
-  </div>
-  )
-}
-
-export default Contact
+export default Contact;

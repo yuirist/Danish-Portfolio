@@ -1,31 +1,27 @@
 import React from 'react';
 import './ProjectCard.css';
 
-const ProjectCard = (props) => (
-  <div className="project-card">
-    {props.source_link ? (
-      <>
-        <a href={props.source_link} target="_blank" rel="noreferrer">
-          <i className="fa-solid fa-arrow-right arrow" />
-        </a>
-        <i className="fa-regular fa-arrow-up-right" />
-      </>
-    ) : null}
-    <img src={props.image} alt="" />
-    <div className="card-description">
-      <h3>{props.title}</h3>
-      <p>{props.description}</p>
-      <div className="stacks">
-        {
-            props.stacks.map((stack, id) => (
-              <button className="tech-stack" key={id}>
-                {stack}
-              </button>
-            ))
-          }
-      </div>
+const ProjectCard = ({
+  image, imageAlt, imageColor, name, summary, points, stack, link,
+}) => (
+  <article className="project">
+    <div className="project-image" style={{ backgroundColor: imageColor }}>
+      <img src={image} alt={imageAlt} loading="lazy" />
     </div>
-  </div>
+    <div className="project-text">
+      <h3>{name}</h3>
+      <p>{summary}</p>
+      <ul className="project-points">
+        {points.map((point) => <li key={point}>{point}</li>)}
+      </ul>
+      <ul className="project-stack" aria-label="Skills used">
+        {stack.map((skill) => <li key={skill}>{skill}</li>)}
+      </ul>
+      {link && (
+        <a className="button" href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+      )}
+    </div>
+  </article>
 );
 
 export default ProjectCard;

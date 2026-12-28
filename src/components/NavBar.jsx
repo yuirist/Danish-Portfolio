@@ -1,141 +1,51 @@
-import React, { useEffect, useState } from 'react'
-import './NavBar.css'
-import { Link } from 'react-scroll'
+import React, { useEffect, useState } from 'react';
+import './NavBar.css';
+
+// Education has no link of its own, because a seventh doesn't fit on a phone. It
+// comes right after About.
+const SECTIONS = ['about', 'experience', 'skills', 'projects', 'achievements', 'contact'];
+
+// The section being read is the last one whose top has passed the upper part
+// of the screen. The last section can be too short to get there, so the bottom
+// of the page always counts as the last section.
+const findActiveSection = () => {
+  const { scrollHeight } = document.documentElement;
+  if (window.innerHeight + window.scrollY >= scrollHeight - 2) {
+    return SECTIONS[SECTIONS.length - 1];
+  }
+  return SECTIONS.filter((id) => (
+    document.getElementById(id).getBoundingClientRect().top <= window.innerHeight * 0.4
+  )).pop();
+};
 
 const NavBar = () => {
-  const [navbarStyle, setNavbarStyle] = useState({})
-  const [open, setOpen] = useState(false)
-  const [scroll, setScroll] = useState(false)
-
-  const toggleMenu = () => {
-    setOpen(!open)
-  }
+  const [active, setActive] = useState();
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop
-      const scrollHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight
-      const scrollPercentage = (scrollTop / scrollHeight) * 100
-
-      if (scrollPercentage >= 2) {
-        setScroll(true)
-
-        setNavbarStyle({
-          backgroundColor: 'rgba(0, 0, 0, 0.2)',
-        })
-      } else {
-        setNavbarStyle({})
-        setScroll(false)
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
+    const update = () => setActive(findActiveSection());
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [])
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
 
   return (
-    <>
-      <nav
-        style={navbarStyle}
-        className={`navbar ${open ? 'nav-open' : ''} ${
-          scroll ? 'scrolled' : ''
-        }`}
-      >
-        <div className="tophead">
-          <h1>
-            <Link
-              className="name-logo"
-              spy
-              smooth
-              offset={50}
-              duration={500}
-              to="home"
-            >
-              Muhammad Danish Bin Jamari
-            </Link>{' '}
-            <span className="blink" />
-          </h1>
-          <div
-            className={`menu-btn ${open ? 'opened-btn' : ''}`}
-            onClick={toggleMenu}
-          />
-        </div>
-        <ul className={`menu ${open ? 'open' : ''}`}>
-          <li>
-            <Link
-              spy
-              smooth
-              offset={50}
-              duration={500}
-              onClick={toggleMenu}
-              to="home"
-            >
-              Home,
-            </Link>
-          </li>
-          <li>
-            <Link
-              spy
-              smooth
-              offset={50}
-              duration={500}
-              onClick={toggleMenu}
-              to="about"
-            >
-              About,
-            </Link>
-          </li>
-          <li>
-            <Link
-              spy
-              smooth
-              offset={50}
-              duration={500}
-              onClick={toggleMenu}
-              to="achievements"
-            >
-              Achievement,
-            </Link>
-          </li>
-          <li>
-            <Link
-              spy
-              smooth
-              offset={50}
-              duration={500}
-              onClick={toggleMenu}
-              to="projects"
-            >
-              Projects,
-            </Link>
-          </li>
-          <li>
-            <li>
-              <Link
-                spy
-                smooth
-                offset={50}
-                duration={500}
-                onClick={toggleMenu}
-                to="contact"
-              >
-                Contact
-              </Link>
+    <header className="site-header">
+      <a className="site-name" href="#home">Muhammad Danish Bin Jamari</a>
+      <nav className="site-nav" aria-label="Sections">
+        <ul>
+          {SECTIONS.map((id) => (
+            <li key={id}>
+              <a href={`#${id}`} aria-current={active === id ? 'true' : undefined}>{id}</a>
             </li>
-          </li>
+          ))}
         </ul>
       </nav>
-      <div className={`scroll-to-top ${scroll ? 'scroll-true' : ''}`}>
-        <Link spy smooth offset={50} duration={1000} to="home">
-          <i className="fa-solid fa-arrow-up" />
-        </Link>
-      </div>
-    </>
-  )
-}
+    </header>
+  );
+};
 
-export default NavBar
+export default NavBar;
