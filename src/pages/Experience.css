@@ -11,7 +11,7 @@
 .experience-work {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3rem var(--space-s);
+  gap: 3.5rem var(--space-s);
   margin-top: 3.5rem;
 }
 
@@ -19,11 +19,6 @@
   margin: 0 0 0.375rem;
   font-size: 1.25rem;
   font-weight: 600;
-}
-
-.experience-text-only {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
 }
 
 .experience-media {
@@ -37,8 +32,18 @@
   background: #14110f;
 }
 
-/* The phone runs out of the panel at the bottom, so its screen can be bigger. */
-.experience-phone {
+.experience-media div {
+  position: relative;
+}
+
+/* The links between pictures are guitar strings with a dot at each end. */
+.experience-media div + div::before {
+  content: "";
+  position: absolute;
+}
+
+/* One phone. It runs out of the panel at the bottom, so its screen can be bigger. */
+.experience-phone .experience-media {
   padding-top: 2rem;
 }
 
@@ -46,15 +51,15 @@
   width: 15.5rem;
 }
 
-.experience-steps {
+/* Terminal windows from top to bottom. */
+.experience-steps .experience-media {
   flex-direction: column;
   align-items: center;
   gap: 2.5rem;
   padding-inline: 1.25rem;
 }
 
-.experience-steps div {
-  position: relative;
+.experience-steps .experience-media div {
   width: 100%;
   max-width: 24rem;
 }
@@ -65,10 +70,7 @@
   border-radius: 10px;
 }
 
-/* A guitar string with a dot at each end, from one step to the next. */
-.experience-steps div + div::before {
-  content: "";
-  position: absolute;
+.experience-steps .experience-media div + div::before {
   bottom: calc(100% - 7px);
   left: calc(50% - 7px);
   width: 14px;
@@ -77,6 +79,38 @@
     radial-gradient(circle at 50% 7px, var(--amber) 6.5px, transparent 7px),
     radial-gradient(circle at 50% calc(100% - 7px), var(--amber) 6.5px, transparent 7px),
     linear-gradient(var(--bronze), var(--bronze)) center / 2px 100% no-repeat;
+}
+
+/* Phones from left to right. They hang from the top of the panel, so only the
+   part of the screen that matters is shown. */
+.experience-flow {
+  grid-column: 1 / -1;
+}
+
+.experience-flow .experience-media {
+  gap: var(--space-m);
+  height: auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.experience-flow .experience-media div {
+  flex: 0 1 20rem;
+}
+
+.experience-flow img {
+  width: 100%;
+  aspect-ratio: 200 / 233;
+}
+
+.experience-flow .experience-media div + div::before {
+  top: 45%;
+  right: calc(100% - 7px);
+  width: calc(var(--space-m) + 14px);
+  height: 14px;
+  background:
+    radial-gradient(circle at 7px 50%, var(--amber) 6.5px, transparent 7px),
+    radial-gradient(circle at calc(100% - 7px) 50%, var(--amber) 6.5px, transparent 7px),
+    linear-gradient(var(--bronze), var(--bronze)) center / 100% 2px no-repeat;
 }
 
 @media (width <= 960px) {
@@ -101,5 +135,18 @@
 
   .experience-phone img {
     width: 14rem;
+  }
+
+  /* Swipe sideways to see the next phone. */
+  .experience-flow .experience-media {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-inline: 1.25rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .experience-flow .experience-media div {
+    flex: 0 0 15rem;
+    scroll-snap-align: center;
   }
 }
