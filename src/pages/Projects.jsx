@@ -4,6 +4,7 @@ import ProjectCard from '../components/ProjectCard';
 import orthoqImage from '../assets/orthoqqq.jpg';
 import vintradeImage from '../assets/vintrade.jpg';
 import juneParcelImage from '../assets/juneparcel.webp';
+import weightTrackerImage from '../assets/313akg.webp';
 import yuiristImage from '../assets/yuirist.png';
 
 // imageColor is the background colour of the screenshot itself, or the colour to
@@ -51,6 +52,20 @@ const projects = [
       'Used automated tests to check that parcel numbers stay correct after a deletion or a restored backup',
     ],
     stack: ['JavaScript', 'HTML5', 'CSS', 'PWA', 'IndexedDB'],
+  },
+  {
+    image: weightTrackerImage,
+    imageAlt: 'Four 313A kg screens: home, private progress, family group and consistency challenge',
+    imageColor: '#86b39b',
+    name: '313A kg',
+    summary: 'A weekly weight tracker for a private group of friends and family. It’s a web app that installs on a phone like a normal app.',
+    points: [
+      'Planned the features and privacy rules: members see each other’s latest weight, but goals, history and charts stay private',
+      'Members join with a one-time invitation link and sign in with Google',
+      'A friendly challenge ranks members by on-time check-ins, never by weight',
+      'Automated tests check privacy, sign-in and scoring',
+    ],
+    stack: ['JavaScript', 'Node.js', 'PWA', 'Turso', 'Google Sign-In', 'Vercel'],
   },
   {
     image: yuiristImage,
