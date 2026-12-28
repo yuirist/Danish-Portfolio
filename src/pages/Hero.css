@@ -1,14 +1,14 @@
 .hero {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   min-height: min(calc(100vh - var(--header)), 54rem);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: end;
+  flex: 1;
+  align-items: center;
   gap: var(--space-m);
 }
 
@@ -34,22 +34,16 @@
 }
 
 .hero-text {
-  padding-block: 2.5rem 9rem;
+  padding-block: 2.5rem;
 }
 
-/* The strings run behind the lower part of the portrait, like the strings of a
-   guitar over its sound hole. */
-.hero .strings {
-  margin-top: -6.5rem;
-}
-
-/* A sunburst guitar finish: honey in the middle, cherry, then black. */
+/* A sunburst guitar finish: honey in the middle, cherry, then black.
+   The margins are the space that the guitar neck and the ring take up around
+   the circle, so the whole picture lines up with the text beside it. */
 .portrait {
   position: relative;
-  z-index: 1;
-  justify-self: end;
-  width: 100%;
-  margin-bottom: 1.75rem;
+  width: 90.9%;
+  margin: 22.4% 4.55% 4.55%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background:
@@ -63,7 +57,6 @@
       #3a0414 96%,
       var(--black)
     );
-  pointer-events: none;
 }
 
 /* The ring of inlay around a sound hole. */
@@ -97,17 +90,12 @@
 
   .portrait {
     order: -1;
-    justify-self: start;
     width: 10.5rem;
-    margin: 2.75rem 0 0 0.75rem; /* room for the guitar neck */
+    margin: 2.75rem 0 0 0.525rem;
   }
 
   .hero-text {
     padding-block: 2.25rem 2.5rem;
-  }
-
-  .hero .strings {
-    margin-top: 0;
   }
 }
 
