@@ -3,10 +3,13 @@ import './Projects.css';
 import ProjectCard from '../components/ProjectCard';
 import orthoqImage from '../assets/orthoqqq.jpg';
 import vintradeImage from '../assets/vintrade.jpg';
+import juneParcelImage from '../assets/juneparcel.webp';
+import weightTrackerImage from '../assets/313akg.webp';
 import yuiristImage from '../assets/yuirist.png';
 
-// imageColor is the background colour of the screenshot itself.
-// link is optional: { label, url }.
+// imageColor is the background colour of the screenshot itself, or the colour to
+// show behind a screenshot that has no background.
+// links is optional: a list of { label, url }, shown as buttons.
 const projects = [
   {
     image: orthoqImage,
@@ -37,6 +40,34 @@ const projects = [
     stack: ['Flutter', 'Firebase', 'Mobile Development', 'UI/UX Design'],
   },
   {
+    image: juneParcelImage,
+    imageAlt: 'Four June’s Parcel screens: empty list, adding a parcel, parcel details and a filtered list',
+    imageColor: '#d48ca3',
+    name: 'June’s Parcel',
+    summary: 'A web app that keeps orders from TikTok, Shopee and other online shops in one place, so shoppers don’t miss a delivery.',
+    points: [
+      'Helped develop a progressive web app (PWA) where shoppers record orders and update each parcel’s status',
+      'Helped build search by item name or parcel number, with shop and status filters that work together',
+      'Stored order records and photos separately, and kept them linked during backup and recovery',
+      'Used automated tests to check that parcel numbers stay correct after a deletion or a restored backup',
+    ],
+    stack: ['JavaScript', 'HTML5', 'CSS', 'PWA', 'IndexedDB'],
+  },
+  {
+    image: weightTrackerImage,
+    imageAlt: 'Four 313A kg screens: home, private progress, family group and consistency challenge',
+    imageColor: '#86b39b',
+    name: '313A kg',
+    summary: 'A weekly weight tracker for a private group of friends and family. It’s a web app that installs on a phone like a normal app.',
+    points: [
+      'Planned the features and privacy rules: members see each other’s latest weight, but goals, history and charts stay private',
+      'Members join with a one-time invitation link and sign in with Google',
+      'A friendly challenge ranks members by on-time check-ins, never by weight',
+      'Automated tests check privacy, sign-in and scoring',
+    ],
+    stack: ['JavaScript', 'Node.js', 'PWA', 'Turso', 'Google Sign-In', 'Vercel'],
+  },
+  {
     image: yuiristImage,
     imageAlt: 'The Yuirist YouTube channel page with four music cover videos',
     imageColor: '#fff',
@@ -48,7 +79,10 @@ const projects = [
       'Built an audience through consistent, creative videos',
     ],
     stack: ['Video Editing', 'Audio Production', 'Content Strategy', 'Personal Branding'],
-    link: { label: 'Watch on YouTube', url: 'https://www.youtube.com/@Yuirist' },
+    links: [
+      { label: 'Watch on YouTube', url: 'https://www.youtube.com/@Yuirist' },
+      { label: 'Yuirist Link', url: 'https://yuirist.vercel.app/' },
+    ],
   },
 ];
 
