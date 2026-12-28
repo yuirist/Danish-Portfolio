@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import './NavBar.css';
 
-const SECTIONS = ['about', 'education', 'skills', 'projects', 'achievements', 'contact'];
+// Education has no link of its own, because a seventh doesn't fit on a phone. It
+// comes right after Experience.
+const SECTIONS = ['about', 'experience', 'skills', 'projects', 'achievements', 'contact'];
 
 // The section being read is the last one whose top has passed the upper part
 // of the screen. The last section can be too short to get there, so the bottom

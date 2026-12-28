@@ -1,8 +1,14 @@
 import React from 'react';
 import './Contact.css';
 
-// Add a line here to show another link, such as LinkedIn or GitHub.
+// Add a line here to show another link, such as GitHub.
 const socials = [
+  {
+    name: 'LinkedIn',
+    handle: 'Danish Jamari',
+    url: 'https://www.linkedin.com/in/muhammad-danish-bin-jamari-608444291/',
+    icon: 'fa-linkedin',
+  },
   {
     name: 'YouTube',
     handle: '@Yuirist',
