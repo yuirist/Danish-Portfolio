@@ -24,11 +24,6 @@
   display: block;
 }
 
-.hero .lead {
-  max-width: 48ch;
-  margin-top: 1.5rem;
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

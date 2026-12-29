@@ -16,11 +16,6 @@ const Hero = () => (
           {' '}
           <span>with Flutter.</span>
         </h1>
-        <p className="lead muted">
-          I&apos;m a Computer Science student at UTHM and a Mobile Developer
-          Intern at XeerSoft, where I build features, integrate APIs and fix
-          issues in client apps.
-        </p>
         <div className="hero-actions">
           <a className="button button-main" href="#projects">See my projects</a>
           <a className="button" href="#contact">Contact me</a>
