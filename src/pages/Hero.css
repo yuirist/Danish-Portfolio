@@ -1,6 +1,7 @@
-/* A bigger headline than the other headings, because its lines are short. */
+/* The headline is sized so its longest line, "videographer and", fits on one
+   line. Check that at every width if the words change. */
 .hero {
-  --text-xl: clamp(2.125rem, 1rem + 3.7vw, 4.5rem);
+  --text-xl: clamp(2.125rem, 0.25rem + 4.25vw, 4rem);
 
   display: flex;
   flex-direction: column;
@@ -78,7 +79,7 @@
 
 @media (width <= 760px) {
   .hero {
-    --text-xl: clamp(2rem, 10.4vw, 3rem);
+    --text-xl: clamp(1.625rem, 8.5vw, 3rem);
 
     min-height: 0;
   }

@@ -10,11 +10,11 @@ const Hero = () => (
         <h1>
           <span>Hi, I&apos;m Danish.</span>
           {' '}
-          <span>I build</span>
+          <span>Developer,</span>
           {' '}
-          <span>mobile apps</span>
+          <span>videographer and</span>
           {' '}
-          <span>with Flutter.</span>
+          <span>content creator.</span>
         </h1>
         <div className="hero-actions">
           <a className="button button-main" href="#projects">See my projects</a>
