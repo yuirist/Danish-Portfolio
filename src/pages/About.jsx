@@ -15,14 +15,20 @@ const About = () => (
     <h2>About</h2>
     <div>
       <p className="lead">
-        I&apos;m a software developer focused on Flutter, mobile apps, web
-        technologies and AI-powered features. I&apos;m studying Computer
-        Science (Web Technology) at Universiti Tun Hussein Onn Malaysia (UTHM).
+        I am a software developer and videographer. I have a passion for
+        creating mobile apps, websites and videos that are useful. Whether I am
+        building an app or editing a video, my goal is to make something that is
+        clear, simple and reliable.
       </p>
       <p className="about-more muted">
-        For my final-year project, I built OrthoQ, a clinic appointment app
-        with a chatbot that uses Google Gemini. I also design interfaces, edit
-        videos and play fingerstyle guitar on my YouTube channel, Yuirist.
+        I develop mobile apps with Flutter and Dart. I have experience in adding
+        new features, connecting apps to APIs and solving problems as part of a
+        development team. I also work on AI automation, which uses AI to make
+        repeated tasks faster and easier.
+      </p>
+      <p className="about-more muted">
+        In my free time, I film and edit videos and play fingerstyle guitar. I
+        share my covers on my YouTube channel, Yuirist.
       </p>
       <h3 className="soft-skills-title">Soft skills</h3>
       <ul className="soft-skills">
