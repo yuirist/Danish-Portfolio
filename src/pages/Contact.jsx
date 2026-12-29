@@ -15,12 +15,6 @@ const socials = [
     url: 'https://www.youtube.com/@Yuirist',
     icon: 'fa-youtube',
   },
-  {
-    name: 'Instagram',
-    handle: '@_dnishj',
-    url: 'https://instagram.com/_dnishj/profilecard/?igsh=bXU3cjkwdHprbWVt',
-    icon: 'fa-instagram',
-  },
 ];
 
 const Contact = () => (
