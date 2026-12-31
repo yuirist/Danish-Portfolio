@@ -1,0 +1,157 @@
+.quick-contact {
+  --bottom: calc(1.25rem + var(--safe-bottom));
+
+  position: fixed;
+  z-index: 12;
+  right: var(--avatar-right);
+  bottom: var(--bottom);
+  width: var(--avatar-size);
+  color: var(--ivory);
+}
+
+.quick-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 25%;
+  background: radial-gradient(closest-side, #000, rgb(0 0 0 / 70%) 60%, transparent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.quick-trigger img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 5px #000);
+  transition: transform 0.25s ease-out;
+}
+
+.quick-bubble {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30%;
+  filter: drop-shadow(0 2px 3px #000);
+}
+
+.quick-links {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.875rem);
+  width: min(17.25rem, 100vw - 2 * var(--avatar-right));
+  max-height: calc(100vh - var(--bottom) - var(--avatar-size) - 2rem);
+  max-height: calc(100dvh - var(--bottom) - var(--avatar-size) - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.375rem;
+  border: 1px solid #60452b;
+  border-radius: 1.25rem;
+  background: linear-gradient(155deg, #291c10, #13100e 40%, #100f0e);
+  box-shadow: 0 0.75rem 2.75rem rgb(0 0 0 / 65%);
+  transform-origin: 85% 100%;
+}
+
+.quick-title,
+.quick-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1rem;
+}
+
+.quick-title {
+  margin: 0 0.5rem 0.25rem;
+  padding: 0.875rem 0.5rem 1rem;
+  border-bottom: 1px solid #453426;
+  font: 700 1.125rem/1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.quick-title svg {
+  width: 1.375rem;
+  color: var(--amber);
+}
+
+.quick-links a {
+  border-radius: 0.875rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 0.2s;
+}
+
+.quick-links a:hover,
+.quick-links a:focus-visible {
+  background: #2b221a;
+  outline-offset: -2px;
+}
+
+.quick-links a > svg {
+  flex: none;
+  width: 2rem;
+  color: var(--amber);
+}
+
+.quick-links small {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.quick-links a > .quick-arrow {
+  width: 1rem;
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.quick-links a:is(:hover, :focus-visible) .quick-arrow {
+  color: var(--amber);
+}
+
+@media (width <= 760px) {
+  .quick-contact {
+    --bottom: calc(3.5rem + var(--safe-bottom) + 0.875rem);
+  }
+}
+
+/* Open beside the character when a landscape phone has little vertical room. */
+@media (height <= 28rem) and (width >= 26rem) {
+  .quick-links {
+    right: calc(100% + 0.5rem);
+    bottom: 0;
+    max-height: calc(100vh - var(--bottom) - 0.5rem);
+    max-height: calc(100dvh - var(--bottom) - 0.5rem);
+  }
+
+  .quick-title,
+  .quick-links a {
+    padding-block: 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quick-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) img {
+    transform: translateY(-4%) rotate(-4deg);
+  }
+
+  .quick-links {
+    animation: show-links 0.2s ease-out;
+  }
+
+  .quick-links a:is(:hover, :focus-visible) .quick-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes show-links {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.94);
+  }
+}

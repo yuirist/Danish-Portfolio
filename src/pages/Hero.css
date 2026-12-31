@@ -111,3 +111,16 @@
     font-size: 1.0625rem;
   }
 }
+
+/* Leave the bottom-right corner clear on short phones. */
+@media (width <= 510px) and (height <= 740px) {
+  .hero-actions {
+    padding-right: 4rem;
+    gap: 0.5rem;
+  }
+
+  .hero-actions .button {
+    padding-inline: 0.625rem;
+    font-size: 1rem;
+  }
+}

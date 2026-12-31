@@ -1,6 +1,7 @@
 import React from 'react';
 import './Projects.css';
 import ProjectCard from '../components/ProjectCard';
+import { youtube, yuirist } from '../profileLinks';
 import orthoqImage from '../assets/orthoqqq.jpg';
 import vintradeImage from '../assets/vintrade.jpg';
 import adiCoImage from '../assets/theadico.webp';
@@ -83,8 +84,8 @@ const projects = [
     ],
     stack: ['Video Editing', 'Audio Production', 'Content Strategy', 'Personal Branding'],
     links: [
-      { label: 'Watch on YouTube', url: 'https://www.youtube.com/@Yuirist' },
-      { label: 'Yuirist Link', url: 'https://yuirist.vercel.app/' },
+      { label: 'Watch on YouTube', url: youtube.url },
+      { label: 'Yuirist Link', url: yuirist.url },
     ],
   },
 ];
