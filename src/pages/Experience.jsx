@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { flushSync } from 'react-dom';
 import './Experience.css';
 import ForceUpdate from '../assets/force-update.webp';
 import BuildType from '../assets/build-type.webp';
@@ -11,6 +12,7 @@ import BuyAgainSheet from '../assets/buy-again-sheet.webp';
 
 // layout: "phones" go from left to right and "terminals" from top to bottom. When
 // a point has more than one picture, they are steps and a line links them.
+// \u2011 is a hyphen that keeps e-commerce on one line.
 const work = [
   {
     title: 'Implement force app update',
@@ -31,7 +33,7 @@ const work = [
   },
   {
     title: 'Implement OTP by email',
-    text: 'Added email as a second way to get the OTP in an e-commerce app, so users can still sign up or reset a password when the SMS doesn’t arrive.',
+    text: 'Added email as a second way to get the OTP in an e\u2011commerce app, so users can still sign up or reset a password when the SMS doesn’t arrive.',
     layout: 'phones',
     images: [
       { src: OtpLogin, alt: 'Step 1: a screen to reset the password by SMS, with a new link to reset it by email' },
@@ -41,7 +43,7 @@ const work = [
   },
   {
     title: 'Implement “Buy Again” feature',
-    text: 'My own initiative for an e-commerce app: customers can pick items from a past order and check out again, so they don’t have to search for each one.',
+    text: 'My own initiative for an e\u2011commerce app: customers can pick items from a past order and check out again, so they don’t have to search for each one.',
     layout: 'phones',
     images: [
       { src: BuyAgainOrder, alt: 'Step 1: a past order with a “Buy Again” button' },
@@ -50,37 +52,63 @@ const work = [
   },
 ];
 
-const Experience = () => (
-  <section className="section wrap" id="experience">
-    <div className="section-head">
-      <h2>Experience</h2>
-      <div>
-        <p className="experience-dates">August 2026 – present</p>
-        <h3 className="experience-role">Mobile Developer Intern at XeerSoft Sdn Bhd</h3>
-        <p className="lead">
-          I develop and maintain mobile apps for clients with Flutter and Dart,
-          including e-commerce, loyalty, inventory and employee attendance apps.
-        </p>
+// All the work is listed, and the pictures of the picked one show: next to the
+// list on a wide screen, and under its text on a narrow one.
+const Experience = () => {
+  const [picked, setPicked] = useState(0);
+
+  // On a narrow screen, the pictures that close can be above the title that was
+  // pressed. The page moves along, so that title stays under the finger.
+  const pick = ({ currentTarget: button }, next) => {
+    const { top } = button.getBoundingClientRect();
+    flushSync(() => setPicked(next));
+    const moved = button.getBoundingClientRect().top - top;
+    if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
+  };
+
+  return (
+    <section className="section wrap" id="experience">
+      <div className="section-head">
+        <h2>Experience</h2>
+        <div>
+          <h3 className="experience-role">Mobile Developer Intern at XeerSoft Sdn Bhd</h3>
+          <p className="experience-dates">August 2026 – present</p>
+          <p>
+            I develop and maintain mobile apps for clients with Flutter and Dart,
+            including e&#8209;commerce, loyalty, inventory and employee attendance apps.
+          </p>
+        </div>
       </div>
-    </div>
-    <ul className="experience-work">
-      {work.map(({
-        title, text, layout, images,
-      }) => (
-        <li key={title}>
-          <div className={`experience-media experience-${layout}`}>
-            {images.map(({ src, alt }) => (
-              <div key={src}>
-                <img src={src} alt={alt} loading="lazy" />
-              </div>
-            ))}
-          </div>
-          <h4>{title}</h4>
-          <p className="muted">{text}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
-);
+      <ul className="experience-work">
+        {work.map(({
+          title, text, layout, images,
+        }, i) => (
+          <li key={title} className={i === picked ? 'is-picked' : ''}>
+            <div className="experience-point">
+              <h4>
+                <button
+                  type="button"
+                  aria-expanded={i === picked}
+                  aria-controls={`experience-media-${i}`}
+                  onClick={(event) => pick(event, i)}
+                >
+                  {title}
+                </button>
+              </h4>
+              <p>{text}</p>
+            </div>
+            <div className={`experience-media experience-${layout}`} id={`experience-media-${i}`}>
+              {images.map(({ src, alt }) => (
+                <div key={src}>
+                  <img src={src} alt={alt} loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
 
 export default Experience;

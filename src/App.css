@@ -113,7 +113,7 @@ a {
 /* Heading on the left, text on the right. */
 .section-head {
   display: grid;
-  grid-template-columns: minmax(max-content, 1fr) minmax(0, 2fr);
+  grid-template-columns: minmax(max-content, 5fr) minmax(0, 7fr);
   gap: 1.5rem var(--space-m);
 }
 
