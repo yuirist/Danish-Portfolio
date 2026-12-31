@@ -80,6 +80,23 @@ body:has(.project-video.is-expanded) {
   background: #171717;
 }
 
+/* Some browsers draw a thin light line where the video ends. These two strips,
+   in the colour of the panel, cover the left and right ends of the video. They
+   stop above the player's controls, or they would cut through the progress bar. */
+.project-video.is-phone::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 524 / 924;
+  transform: translateX(-50%);
+  border: solid #171717;
+  border-width: 0 4px;
+  clip-path: inset(0 0 7rem);
+  pointer-events: none;
+}
+
 .project-close {
   position: fixed;
   z-index: 31;

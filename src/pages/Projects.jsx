@@ -6,7 +6,8 @@ import orthoqTour from './orthoqTour';
 import vintradeTour from './vintradeTour';
 import adiCoTour from '../assets/theadico-tour.mp4';
 import adiCoPoster from '../assets/theadico-tour.webp';
-import juneParcelImage from '../assets/juneparcel.webp';
+import juneParcelTour from '../assets/juneparcel-tour.mp4';
+import juneParcelPoster from '../assets/juneparcel-tour.webp';
 import weightTrackerTour from '../assets/313akg-tour.mp4';
 import weightTrackerPoster from '../assets/313akg-tour.webp';
 import titikTitikCover from '../assets/yuirist-titik-titik.webp';
@@ -51,9 +52,13 @@ const projects = [
     ],
   },
   {
-    image: juneParcelImage,
-    imageAlt: 'Four June’s Parcel screens: empty list, adding a parcel, parcel details and a filtered list',
-    imageColor: '#d48ca3',
+    walkthrough: {
+      src: juneParcelTour,
+      poster: juneParcelPoster,
+      duration: '0:34',
+      description: 'The June’s Parcel app on a phone, from adding a parcel through marking one as received with a photo to filtering, searching and saving a backup.',
+      phone: true,
+    },
     name: 'June’s Parcel',
     summary: 'The objective was to keep orders from TikTok, Shopee and other online shops in one place, so shoppers can see each parcel’s status and don’t miss a delivery. I helped develop the app.',
     stack: ['JavaScript', 'HTML5', 'CSS', 'PWA', 'IndexedDB'],

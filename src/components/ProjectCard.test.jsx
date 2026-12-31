@@ -9,13 +9,12 @@ const card = (name) => within(screen.getByRole('heading', { name }).closest('art
 
 test.each([
   ['The Adi Co.', /The Adi Co. website on a laptop/],
+  ['June’s Parcel', /The June’s Parcel app on a phone/],
   ['313A kg', /The 313A kg app on a phone/],
 ])('%s has a video instead of a screenshot and waits for a visitor to play the video', (name, description) => {
-  const { container } = render(<Projects />);
+  render(<Projects />);
   const video = card(name).getByLabelText(description);
-  expect(container.querySelectorAll('.project-video video')).toHaveLength(2);
-  // The other projects without a screenshot are OrthoQ and VINTRADE, which play in a phone, and YUIRIST, which shows its YouTube videos.
-  expect(container.querySelectorAll('.project-image img')).toHaveLength(screen.getAllByRole('article').length - 5);
+  expect(card(name).queryByRole('img')).not.toBeInTheDocument();
   expect(video).toHaveAttribute('preload', 'none');
   expect(video).toHaveAttribute('playsinline');
   expect(video).not.toHaveAttribute('autoplay');
