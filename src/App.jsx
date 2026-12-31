@@ -8,7 +8,6 @@ import Education from './pages/Education';
 import Experience from './pages/Experience';
 import Skills from './pages/Skills';
 import Projects from './pages/Projects';
-import Achievements from './pages/Achievements';
 import Contact from './pages/Contact';
 
 const App = () => (
@@ -21,7 +20,6 @@ const App = () => (
       <Education />
       <Experience />
       <Projects />
-      <Achievements />
       <Skills />
       <Contact />
     </main>

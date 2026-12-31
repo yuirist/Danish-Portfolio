@@ -54,7 +54,7 @@
   transform: none;
 }
 
-/* Six links and the full name only just fit on a tablet. */
+/* The links and the full name only just fit on a tablet. */
 @media (760px < width <= 960px) {
   .site-name,
   .site-nav a {
