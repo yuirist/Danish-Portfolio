@@ -8,10 +8,15 @@ import adiCoTour from '../assets/theadico-tour.mp4';
 import adiCoPoster from '../assets/theadico-tour.webp';
 import juneParcelImage from '../assets/juneparcel.webp';
 import weightTrackerImage from '../assets/313akg.webp';
-import yuiristImage from '../assets/yuirist.png';
+import titikTitikCover from '../assets/yuirist-titik-titik.webp';
+import kotaIniCover from '../assets/yuirist-kota-ini.webp';
+import creepCover from '../assets/yuirist-creep.webp';
+import pasilyoCover from '../assets/yuirist-pasilyo.webp';
 
 // imageColor is the background colour of the screenshot itself, or the colour to
 // show behind a screenshot that has no background.
+// videos replaces the screenshot with previews of YouTube videos. id is the last
+// part of the video's youtu.be link.
 // points is optional: a list of short facts, shown as bullet points.
 // links is optional: a list of { label, url }, shown as buttons.
 const projects = [
@@ -69,9 +74,12 @@ const projects = [
     stack: ['JavaScript', 'Node.js', 'PWA', 'Turso', 'Google Sign-In', 'Vercel'],
   },
   {
-    image: yuiristImage,
-    imageAlt: 'The Yuirist YouTube channel page with four music cover videos',
-    imageColor: '#fff',
+    videos: [
+      { id: 'c7w9vzV2MCk', title: 'Ada Titik-Titik di Ujung Doa', time: '2:03', cover: titikTitikCover },
+      { id: '8np4BxCf7Zg', title: 'Kota Ini Tak Sama Tanpamu', time: '2:42', cover: kotaIniCover },
+      { id: 'E8hgWH-cT70', title: 'Creep, Orchestra Version', time: '2:07', cover: creepCover },
+      { id: '1cAaqm5KnGQ', title: 'Pasilyo', time: '0:56', cover: pasilyoCover },
+    ],
     name: 'YUIRIST',
     summary: 'My YouTube channel for fingerstyle guitar, with original arrangements of popular songs performed indoors and outdoors.',
     points: [

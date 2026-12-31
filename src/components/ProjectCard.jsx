@@ -1,8 +1,9 @@
 import React, { useRef, useState } from 'react';
+import VideoPreviews from './VideoPreviews';
 import './ProjectCard.css';
 
 const ProjectCard = ({
-  image, imageAlt, imageColor, walkthrough, name, summary, points, stack, links,
+  image, imageAlt, imageColor, walkthrough, videos, name, summary, points, stack, links,
 }) => {
   const player = useRef(null);
   const [started, setStarted] = useState(false);
@@ -92,6 +93,8 @@ const ProjectCard = ({
             </button>
           )}
         </div>
+      ) : videos ? (
+        <VideoPreviews videos={videos} />
       ) : (
         <div className="project-image" style={{ backgroundColor: imageColor }}>
           <img src={image} alt={imageAlt} loading="lazy" />

@@ -3,11 +3,12 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import Projects from '../pages/Projects';
 
-test('only The Adi Co. replaces its screenshot and waits for a visitor to play the video', () => {
+test('The Adi Co. has a video instead of a screenshot and waits for a visitor to play the video', () => {
   const { container } = render(<Projects />);
   const video = screen.getByLabelText(/The Adi Co. website/);
   expect(container.querySelectorAll('video')).toHaveLength(1);
-  expect(container.querySelectorAll('.project-image img')).toHaveLength(screen.getAllByRole('article').length - 1);
+  // The other project without a screenshot is YUIRIST, which shows its YouTube videos.
+  expect(container.querySelectorAll('.project-image img')).toHaveLength(screen.getAllByRole('article').length - 2);
   expect(video).toHaveAttribute('preload', 'none');
   expect(video).toHaveAttribute('playsinline');
   expect(video).not.toHaveAttribute('autoplay');
