@@ -4,18 +4,15 @@ import stringPath from '../components/stringPath';
 import { ReactComponent as SdarCampus } from '../assets/campus-sdar.svg';
 import { ReactComponent as KmmCampus } from '../assets/campus-kmm.svg';
 import { ReactComponent as UthmCampus } from '../assets/campus-uthm.svg';
-import FormalFace from '../assets/me-formal.webp';
-import CurrentFace from '../assets/me-now.webp';
+import Face from '../assets/me.webp';
 import SdarLogo from '../assets/logo-sdar.webp';
 import KmmLogo from '../assets/logo-kmm.webp';
 import UthmLogo from '../assets/logo-uthm.webp';
 
-// face is the photo that the marker shows while it stands at that school.
 const schools = [
   {
     id: 'sdar',
     Campus: SdarCampus,
-    face: FormalFace,
     logo: SdarLogo,
     years: '2016 – 2020',
     name: 'Sekolah Dato’ Abdul Razak',
@@ -26,7 +23,6 @@ const schools = [
   {
     id: 'kmm',
     Campus: KmmCampus,
-    face: FormalFace,
     logo: KmmLogo,
     years: '2021 – 2023',
     name: 'Kolej Matrikulasi Melaka',
@@ -37,7 +33,6 @@ const schools = [
   {
     id: 'uthm',
     Campus: UthmCampus,
-    face: CurrentFace,
     logo: UthmLogo,
     years: '2024 – 2026',
     name: 'Universiti Tun Hussein Onn Malaysia',
@@ -48,7 +43,6 @@ const schools = [
 ];
 
 const LAST = schools.length - 1;
-const FACES = [FormalFace, CurrentFace];
 const REST_MS = 2200;
 const RING_SECONDS = 2;
 
@@ -205,9 +199,7 @@ const Education = () => {
             </div>
             <div className={`journey-me ${stop < 0 ? 'is-waiting' : ''}`} aria-hidden="true">
               <div className="marker" ref={marker}>
-                {FACES.map((face) => (
-                  <img key={face} src={face} alt="" className={face === schools[here].face ? 'is-shown' : undefined} />
-                ))}
+                <img src={Face} alt="" />
               </div>
             </div>
           </div>

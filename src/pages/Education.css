@@ -284,16 +284,8 @@
 }
 
 .marker img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   border-radius: 50%;
-  opacity: 0;
-  transition: opacity 0.2s calc(var(--walk) * 0.4);
-}
-
-.marker .is-shown {
-  opacity: 1;
 }
 
 /* A speech bubble that points at the place where the marker stands. */
@@ -343,7 +335,7 @@
 .journey-panel.is-shown {
   visibility: visible;
   opacity: 1;
-  transition: opacity 0.4s 0.15s;
+  transition: opacity 0.25s;
 }
 
 .journey-panel img {
