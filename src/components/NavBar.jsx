@@ -32,7 +32,7 @@ const NavBar = () => {
 
   return (
     <header className="site-header">
-      <a className="site-name" href="#home">Muhammad Danish Bin Jamari</a>
+      <a className="site-name" href="#home">Danish</a>
       <nav className="site-nav" aria-label="Sections">
         <ul>
           {SECTIONS.map((id) => (
