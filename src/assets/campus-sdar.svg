@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 38 380 194">
+<rect class="c-wall" x="84" y="110" width="96" height="90"/>
+<rect class="c-glass c-dim c-w6" x="89.5" y="117" width="15" height="17"/>
+<path class="c-bar" d="M94.5 117v17M99.5 117v17M89.5 123h15"/>
+<rect class="c-glass c-w2" x="113" y="117" width="15" height="17"/>
+<path class="c-bar" d="M118 117v17M123 117v17M113 123h15"/>
+<rect class="c-glass c-w4" x="136.5" y="117" width="15" height="17"/>
+<path class="c-bar" d="M141.5 117v17M146.5 117v17M136.5 123h15"/>
+<rect class="c-glass c-w5" x="160" y="117" width="15" height="17"/>
+<path class="c-bar" d="M165 117v17M170 117v17M160 123h15"/>
+<rect class="c-glass c-w4" x="89.5" y="145" width="15" height="17"/>
+<path class="c-bar" d="M94.5 145v17M99.5 145v17M89.5 151h15"/>
+<rect class="c-glass c-w4" x="113" y="145" width="15" height="17"/>
+<path class="c-bar" d="M118 145v17M123 145v17M113 151h15"/>
+<rect class="c-glass c-w2" x="136.5" y="145" width="15" height="17"/>
+<path class="c-bar" d="M141.5 145v17M146.5 145v17M136.5 151h15"/>
+<rect class="c-glass c-w5" x="160" y="145" width="15" height="17"/>
+<path class="c-bar" d="M165 145v17M170 145v17M160 151h15"/>
+<rect class="c-glass c-w1" x="89.5" y="173" width="15" height="17"/>
+<path class="c-bar" d="M94.5 173v17M99.5 173v17M89.5 179h15"/>
+<rect class="c-glass c-w3" x="113" y="173" width="15" height="17"/>
+<path class="c-bar" d="M118 173v17M123 173v17M113 179h15"/>
+<rect class="c-glass c-w5" x="136.5" y="173" width="15" height="17"/>
+<path class="c-bar" d="M141.5 173v17M146.5 173v17M136.5 179h15"/>
+<rect class="c-glass c-dim c-w4" x="160" y="173" width="15" height="17"/>
+<path class="c-bar" d="M165 173v17M170 173v17M160 179h15"/>
+<rect class="c-wall" x="84" y="110" width="3" height="90"/>
+<rect class="c-wall" x="107.5" y="110" width="3" height="90"/>
+<rect class="c-wall" x="131" y="110" width="3" height="90"/>
+<rect class="c-wall" x="154.5" y="110" width="3" height="90"/>
+<rect class="c-wall" x="177" y="110" width="3" height="90"/>
+<path class="c-thin" d="M84 139.5L180 139.5"/>
+<path class="c-thin" d="M84 167.5L180 167.5"/>
+<rect class="c-wall" x="276" y="110" width="96" height="90"/>
+<rect class="c-glass c-w5" x="281.5" y="117" width="15" height="17"/>
+<path class="c-bar" d="M286.5 117v17M291.5 117v17M281.5 123h15"/>
+<rect class="c-glass c-w4" x="305" y="117" width="15" height="17"/>
+<path class="c-bar" d="M310 117v17M315 117v17M305 123h15"/>
+<rect class="c-glass c-w6" x="328.5" y="117" width="15" height="17"/>
+<path class="c-bar" d="M333.5 117v17M338.5 117v17M328.5 123h15"/>
+<rect class="c-glass c-w3" x="352" y="117" width="15" height="17"/>
+<path class="c-bar" d="M357 117v17M362 117v17M352 123h15"/>
+<rect class="c-glass c-w2" x="281.5" y="145" width="15" height="17"/>
+<path class="c-bar" d="M286.5 145v17M291.5 145v17M281.5 151h15"/>
+<rect class="c-glass c-dim c-w2" x="305" y="145" width="15" height="17"/>
+<path class="c-bar" d="M310 145v17M315 145v17M305 151h15"/>
+<rect class="c-glass c-w2" x="328.5" y="145" width="15" height="17"/>
+<path class="c-bar" d="M333.5 145v17M338.5 145v17M328.5 151h15"/>
+<rect class="c-glass c-w4" x="352" y="145" width="15" height="17"/>
+<path class="c-bar" d="M357 145v17M362 145v17M352 151h15"/>
+<rect class="c-glass c-w6" x="281.5" y="173" width="15" height="17"/>
+<path class="c-bar" d="M286.5 173v17M291.5 173v17M281.5 179h15"/>
+<rect class="c-glass c-dim c-w2" x="305" y="173" width="15" height="17"/>
+<path class="c-bar" d="M310 173v17M315 173v17M305 179h15"/>
+<rect class="c-glass c-w4" x="328.5" y="173" width="15" height="17"/>
+<path class="c-bar" d="M333.5 173v17M338.5 173v17M328.5 179h15"/>
+<rect class="c-glass c-w2" x="352" y="173" width="15" height="17"/>
+<path class="c-bar" d="M357 173v17M362 173v17M352 179h15"/>
+<rect class="c-wall" x="276" y="110" width="3" height="90"/>
+<rect class="c-wall" x="299.5" y="110" width="3" height="90"/>
+<rect class="c-wall" x="323" y="110" width="3" height="90"/>
+<rect class="c-wall" x="346.5" y="110" width="3" height="90"/>
+<rect class="c-wall" x="369" y="110" width="3" height="90"/>
+<path class="c-thin" d="M276 139.5L372 139.5"/>
+<path class="c-thin" d="M276 167.5L372 167.5"/>
+<path class="c-roof" d="M76 110L108 74L348 74L380 110Z"/>
+<path class="c-thin" d="M101.6 81.2L354.4 81.2"/>
+<path class="c-thin" d="M95.2 88.4L360.8 88.4"/>
+<path class="c-thin" d="M88.8 95.6L367.2 95.6"/>
+<path class="c-thin" d="M82.4 102.8L373.6 102.8"/>
+<rect class="c-dark" x="180" y="104" width="96" height="96"/>
+<rect class="c-glass c-w4" x="214" y="170" width="28" height="30"/>
+<path class="c-bar" d="M228 170v30M221 170v30M235 170v30M214 178h28"/>
+<path class="c-line" d="M180 158H276M180 150H276"/>
+<path class="c-thin" d="M184 150L184 158"/>
+<path class="c-thin" d="M190.3 150L190.3 158"/>
+<path class="c-thin" d="M196.6 150L196.6 158"/>
+<path class="c-thin" d="M202.9 150L202.9 158"/>
+<path class="c-thin" d="M209.2 150L209.2 158"/>
+<path class="c-thin" d="M215.5 150L215.5 158"/>
+<path class="c-thin" d="M221.8 150L221.8 158"/>
+<path class="c-thin" d="M228.1 150L228.1 158"/>
+<path class="c-thin" d="M234.4 150L234.4 158"/>
+<path class="c-thin" d="M240.7 150L240.7 158"/>
+<path class="c-thin" d="M247 150L247 158"/>
+<path class="c-thin" d="M253.3 150L253.3 158"/>
+<path class="c-thin" d="M259.6 150L259.6 158"/>
+<path class="c-thin" d="M265.9 150L265.9 158"/>
+<path class="c-thin" d="M272.2 150L272.2 158"/>
+<rect class="c-accent-fill" x="207" y="159.5" width="42" height="6"/>
+<path class="c-accent-fill" d="M221.500 134h13v7c0 5-3 8-6.500 9.500-3.500-1.500-6.500-4.500-6.500-9.500z"/>
+<rect class="c-wall" x="184" y="104" width="8" height="96"/>
+<rect class="c-wall" x="182" y="112" width="12" height="3.5"/>
+<rect class="c-wall" x="182" y="181" width="12" height="19"/>
+<rect class="c-wall" x="206" y="104" width="8" height="96"/>
+<rect class="c-wall" x="204" y="112" width="12" height="3.5"/>
+<rect class="c-wall" x="204" y="181" width="12" height="19"/>
+<rect class="c-wall" x="242" y="104" width="8" height="96"/>
+<rect class="c-wall" x="240" y="112" width="12" height="3.5"/>
+<rect class="c-wall" x="240" y="181" width="12" height="19"/>
+<rect class="c-wall" x="264" y="104" width="8" height="96"/>
+<rect class="c-wall" x="262" y="112" width="12" height="3.5"/>
+<rect class="c-wall" x="262" y="181" width="12" height="19"/>
+<path class="c-roof" d="M168 148Q228 100 288 148L286 152Q228 108 170 152Z"/>
+<path class="c-thin" d="M180 139.4L180 143.9"/>
+<path class="c-thin" d="M192 132.6L192 137.1"/>
+<path class="c-thin" d="M204 127.8L204 132.3"/>
+<path class="c-thin" d="M216 125L216 129.5"/>
+<path class="c-thin" d="M228 124L228 128.5"/>
+<path class="c-thin" d="M240 125L240 129.5"/>
+<path class="c-thin" d="M252 127.8L252 132.3"/>
+<path class="c-thin" d="M264 132.6L264 137.1"/>
+<path class="c-thin" d="M276 139.4L276 143.9"/>
+<path class="c-roof" d="M166 110L186 86L270 86L290 110Z"/>
+<path class="c-thin" d="M179.3 94L276.7 94"/>
+<path class="c-thin" d="M172.7 102L283.3 102"/>
+<path class="c-wall" d="M80 200L176 200L160 232L80 232Z"/>
+<path class="c-wall" d="M280 200L376 200L376 232L296 232Z"/>
+<path class="c-line" d="M176 200H280"/>
+<path class="c-line" d="M172.8 206.4H283.2"/>
+<path class="c-line" d="M169.6 212.8H286.4"/>
+<path class="c-line" d="M166.4 219.2H289.6"/>
+<path class="c-line" d="M163.2 225.6H292.8"/>
+<path class="c-line" d="M160 232H296"/>
+<path class="c-accent" d="M176 200v-9L161 222v9M176 191L161 222M280 200v-9L295 222v9M280 191L295 222"/>
+<path class="c-wall" d="M84 201q4.4 -9.2 8.8 0q4.4 -9.2 8.8 0q4.4 -9.2 8.8 0q4.4 -9.2 8.8 0q4.4 -9.2 8.8 0q4.4 -9.2 8.8 0q4.4 -9.2 8.8 0q4.4 -9.2 8.8 0q4.4 -9.2 8.8 0q4.4 -9.2 8.8 0Z"/>
+<path class="c-wall" d="M284 201q4.6 -9.7 9.2 0q4.6 -9.7 9.2 0q4.6 -9.7 9.2 0q4.6 -9.7 9.2 0q4.6 -9.7 9.2 0q4.6 -9.7 9.2 0q4.6 -9.7 9.2 0q4.6 -9.7 9.2 0q4.6 -9.7 9.2 0q4.6 -9.7 9.2 0Z"/>
+<text class="c-text c-big" x="88" y="225" font-size="19" textLength="62" lengthAdjust="spacingAndGlyphs">SDAR</text>
+<path class="c-wall" d="M171 200C162.5 190 165.5 164 171 150C176.5 164 179.5 190 171 200Z"/>
+<path class="c-thin" d="M171 197L171 164"/>
+<path class="c-wall" d="M285 200C276.5 190 279.5 164 285 150C290.5 164 293.5 190 285 200Z"/>
+<path class="c-thin" d="M285 197L285 164"/>
+<path class="c-wall" d="M158 200C152.6 193.6 154.5 177 158 168C161.5 177 163.4 193.6 158 200Z"/>
+<path class="c-thin" d="M158 197L158 177"/>
+<path class="c-wall" d="M298 200C292.6 193.6 294.5 177 298 168C301.5 177 303.4 193.6 298 200Z"/>
+<path class="c-thin" d="M298 197L298 177"/>
+<path class="c-line" d="M352 232L352 166"/>
+<path class="c-line" d="M366 225.3L361.9 225.6L356.7 225.4L351.2 224.5L345.9 223L341.5 221L338.4 218.5L336.9 215.8L337.2 213.1L339.2 210.5L342.6 208.3L346.9 206.5L351.6 205.2L356.2 204.6L360.2 204.4L363.1 204.5L364.6 205L364.7 205.4L363.3 205.8L360.7 205.9L357.2 205.7L353.3 205L349.3 203.8L345.9 202.2L343.3 200.3L341.8 198.1L341.5 195.9L342.4 193.8L344.4 191.8L347.1 190.1L350.2 188.8L353.4 187.9L356.3 187.3L358.5 187L359.8 186.9L360.2 186.8L359.7 186.8L358.3 186.5L356.3 186.1L353.9 185.4L351.5 184.4L349.3 183.1L347.5 181.6L346.4 180L346.1 178.3L346.4 176.6L347.3 175L348.7 173.6L350.3 172.4"/>
+<path class="c-accent-fill" d="M345.500 152h13v7.500c0 5-3.200 8-6.500 9.700-3.300-1.700-6.500-4.700-6.500-9.700z"/>
+</svg>

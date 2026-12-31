@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import pluckSound from './pluckSound';
+import stringPath from './stringPath';
 import './Strings.css';
 
 // Top to bottom in the order guitar tab is written, thinnest string first.
@@ -14,33 +15,9 @@ const STRINGS = [
 ];
 const GAP = 22;
 const HEIGHT = GAP * STRINGS.length;
-const POINTS = 60;
 const RING_SECONDS = 2.5;
 
 const stringY = (index) => GAP * (index + 0.5);
-
-// A plucked string moves as a sum of standing waves. The higher ones fade
-// first, so the sharp bend at the pluck point turns into one smooth swing.
-const offsetAt = (x, { at, size }, seconds) => {
-  let offset = 0;
-  for (let n = 1; n <= 6; n += 1) {
-    offset += (Math.sin(n * Math.PI * at) / n ** 2)
-      * Math.sin(n * Math.PI * x)
-      * Math.cos(n * 30 * seconds)
-      * Math.exp(-n * 1.7 * seconds);
-  }
-  return (offset * size * 2) / (Math.PI ** 2 * at * (1 - at));
-};
-
-const stringPath = (index, pluck, seconds) => {
-  const points = [];
-  for (let i = 0; i <= POINTS; i += 1) {
-    const x = i / POINTS;
-    const y = stringY(index) + (pluck ? offsetAt(x, pluck, seconds) : 0);
-    points.push(`${x * 1000},${y.toFixed(2)}`);
-  }
-  return `M${points.join('L')}`;
-};
 
 const Strings = () => {
   const [soundOn, setSoundOn] = useState(false);
@@ -57,7 +34,7 @@ const Strings = () => {
       const done = seconds > RING_SECONDS;
       if (done) plucks.current[i] = null;
       ringing = ringing || !done;
-      paths.current[i].setAttribute('d', stringPath(i, done ? null : pluck, seconds));
+      paths.current[i].setAttribute('d', stringPath(stringY(i), done ? null : pluck, seconds));
       paths.current[i].classList.toggle('is-ringing', seconds < 0.4);
     });
     frame.current = ringing ? requestAnimationFrame(draw) : null;
@@ -142,7 +119,7 @@ const Strings = () => {
           <path
             key={note}
             ref={(path) => { paths.current[i] = path; }}
-            d={stringPath(i)}
+            d={stringPath(stringY(i))}
             strokeWidth={gauge}
             vectorEffect="non-scaling-stroke"
             className={i < 3 ? 'string-plain' : 'string-wound'}
