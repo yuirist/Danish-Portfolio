@@ -7,7 +7,8 @@ import vintradeImage from '../assets/vintrade.jpg';
 import adiCoTour from '../assets/theadico-tour.mp4';
 import adiCoPoster from '../assets/theadico-tour.webp';
 import juneParcelImage from '../assets/juneparcel.webp';
-import weightTrackerImage from '../assets/313akg.webp';
+import weightTrackerTour from '../assets/313akg-tour.mp4';
+import weightTrackerPoster from '../assets/313akg-tour.webp';
 import titikTitikCover from '../assets/yuirist-titik-titik.webp';
 import kotaIniCover from '../assets/yuirist-kota-ini.webp';
 import creepCover from '../assets/yuirist-creep.webp';
@@ -16,6 +17,8 @@ import pasilyoCover from '../assets/yuirist-pasilyo.webp';
 // imageColor is the background colour of the screenshot itself, or the colour to
 // show behind a screenshot that has no background.
 // tour replaces the screenshot with a phone that plays the app step by step.
+// walkthrough replaces the screenshot with a video that waits for the visitor to
+// play it. phone is for an upright video of a phone.
 // videos replaces the screenshot with previews of YouTube videos. id is the last
 // part of the video's youtu.be link.
 // points is optional: a list of short facts, shown as bullet points.
@@ -58,9 +61,13 @@ const projects = [
     stack: ['JavaScript', 'HTML5', 'CSS', 'PWA', 'IndexedDB'],
   },
   {
-    image: weightTrackerImage,
-    imageAlt: 'Four 313A kg screens: home, private progress, family group and consistency challenge',
-    imageColor: '#86b39b',
+    walkthrough: {
+      src: weightTrackerTour,
+      poster: weightTrackerPoster,
+      duration: '0:34',
+      description: 'The 313A kg app on a phone, from adding this week’s weight through private progress and the family group to the challenge.',
+      phone: true,
+    },
     name: '313A kg',
     summary: 'The objective was to help a private group of friends and family check in on their weight every week, with a friendly challenge that rewards being on time, never the number on the scale.',
     stack: ['JavaScript', 'Node.js', 'PWA', 'Turso', 'Google Sign-In', 'Vercel'],

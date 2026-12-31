@@ -65,6 +65,21 @@ body:has(.project-video.is-expanded) {
   object-fit: contain;
 }
 
+/* An upright phone needs a taller panel, but one that still fits on the screen.
+   The panel has the same colour as the background in the video, so the edges of
+   the video don't show. */
+.project-video.is-phone {
+  width: 100%;
+  min-height: 26rem;
+  max-height: 85vh;
+  aspect-ratio: 7 / 6;
+}
+
+.project-video.is-phone,
+.project-video.is-phone video {
+  background: #171717;
+}
+
 .project-close {
   position: fixed;
   z-index: 31;
@@ -129,6 +144,10 @@ body:has(.project-video.is-expanded) {
 }
 
 @media (width <= 580px) {
+  .project-video.is-phone {
+    aspect-ratio: 9 / 16;
+  }
+
   button.project-play {
     padding: 0;
   }

@@ -43,7 +43,7 @@ const ProjectCard = ({
     <article className="project">
       {walkthrough ? (
         <div
-          className={expanded ? 'project-video is-expanded' : 'project-video'}
+          className={`project-video${walkthrough.phone ? ' is-phone' : ''}${expanded ? ' is-expanded' : ''}`}
           onKeyDown={(event) => {
             if (event.key === 'Escape') setExpanded(false);
           }}
