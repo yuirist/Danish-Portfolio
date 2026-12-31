@@ -3,7 +3,7 @@ import './Projects.css';
 import ProjectCard from '../components/ProjectCard';
 import { youtube, yuirist } from '../profileLinks';
 import orthoqTour from './orthoqTour';
-import vintradeImage from '../assets/vintrade.jpg';
+import vintradeTour from './vintradeTour';
 import adiCoTour from '../assets/theadico-tour.mp4';
 import adiCoPoster from '../assets/theadico-tour.webp';
 import juneParcelImage from '../assets/juneparcel.webp';
@@ -31,9 +31,7 @@ const projects = [
     stack: ['Flutter', 'Dart', 'Firebase', 'Google Gemini', 'UI/UX Design'],
   },
   {
-    image: vintradeImage,
-    imageAlt: 'Four VINTRADE screens: sign up, product feed, a guitar for sale and creating a listing',
-    imageColor: '#9189c4',
+    tour: vintradeTour,
     name: 'VINTRADE',
     summary: 'The objective was to give UTHM students their own second-hand marketplace, so they can buy, sell and chat with each other on campus and give used items a second life.',
     stack: ['Flutter', 'Firebase', 'Mobile Development', 'UI/UX Design'],

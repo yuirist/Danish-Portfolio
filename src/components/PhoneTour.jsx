@@ -4,10 +4,11 @@ import onFirstView from './onFirstView';
 import prefersLessMotion from './prefersLessMotion';
 
 // A phone that plays a silent recording of an app, next to a list of its steps.
-// Each step is { at, title, text }, where at is its second in the video. The
-// video starts by itself when it comes into view and pauses when it leaves.
+// Each step is { at, title, text }, where at is its second in the video. glow is
+// the colour of the light behind the phone. The video starts by itself when it
+// comes into view and pauses when it leaves.
 const PhoneTour = ({
-  src, poster, description, heading, steps,
+  src, poster, glow, description, heading, steps,
 }) => {
   const tour = useRef(null);
   const video = useRef(null);
@@ -84,7 +85,7 @@ const PhoneTour = ({
   };
 
   return (
-    <div className={playing ? 'tour is-playing' : 'tour'} ref={tour}>
+    <div className={playing ? 'tour is-playing' : 'tour'} ref={tour} style={{ '--glow': glow }}>
       <div className="tour-phone">
         <video
           ref={video}

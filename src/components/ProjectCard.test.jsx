@@ -14,8 +14,8 @@ test.each([
   const { container } = render(<Projects />);
   const video = card(name).getByLabelText(description);
   expect(container.querySelectorAll('.project-video video')).toHaveLength(2);
-  // The other projects without a screenshot are OrthoQ, which plays in a phone, and YUIRIST, which shows its YouTube videos.
-  expect(container.querySelectorAll('.project-image img')).toHaveLength(screen.getAllByRole('article').length - 4);
+  // The other projects without a screenshot are OrthoQ and VINTRADE, which play in a phone, and YUIRIST, which shows its YouTube videos.
+  expect(container.querySelectorAll('.project-image img')).toHaveLength(screen.getAllByRole('article').length - 5);
   expect(video).toHaveAttribute('preload', 'none');
   expect(video).toHaveAttribute('playsinline');
   expect(video).not.toHaveAttribute('autoplay');

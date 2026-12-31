@@ -6,6 +6,7 @@ import poster from '../assets/orthoq-tour.webp';
 const orthoqTour = {
   src: video,
   poster,
+  glow: '#1b3c68',
   heading: 'How a patient uses OrthoQ',
   description: 'The OrthoQ app on a phone, from creating an account to changing the date of an appointment.',
   steps: [
