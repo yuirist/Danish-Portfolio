@@ -4,13 +4,15 @@ import ProjectCard from '../components/ProjectCard';
 import { youtube, yuirist } from '../profileLinks';
 import orthoqImage from '../assets/orthoqqq.jpg';
 import vintradeImage from '../assets/vintrade.jpg';
-import adiCoImage from '../assets/theadico.webp';
+import adiCoTour from '../assets/theadico-tour.mp4';
+import adiCoPoster from '../assets/theadico-tour.webp';
 import juneParcelImage from '../assets/juneparcel.webp';
 import weightTrackerImage from '../assets/313akg.webp';
 import yuiristImage from '../assets/yuirist.png';
 
 // imageColor is the background colour of the screenshot itself, or the colour to
 // show behind a screenshot that has no background.
+// points is optional: a list of short facts, shown as bullet points.
 // links is optional: a list of { label, url }, shown as buttons.
 const projects = [
   {
@@ -33,26 +35,18 @@ const projects = [
     imageAlt: 'Four VINTRADE screens: sign up, product feed, a guitar for sale and creating a listing',
     imageColor: '#9189c4',
     name: 'VINTRADE',
-    summary: 'A second-hand marketplace for UTHM students. This mobile-first Android app encourages sustainable trading on campus.',
-    points: [
-      'Designed the interface around how university students buy and sell',
-      'Built product listing, search and discovery, and secure data handling',
-      'Tested the full system so second-hand deals stay quick and safe',
-    ],
+    summary: 'The objective was to give UTHM students their own second-hand marketplace, so they can buy, sell and chat with each other on campus and give used items a second life.',
     stack: ['Flutter', 'Firebase', 'Mobile Development', 'UI/UX Design'],
   },
   {
-    image: adiCoImage,
-    imageAlt: 'The Adi Co. website: the cover on a computer, with a bride and groom in a dark hall, and the enquiry form on a phone',
-    imageColor: '#74746c',
+    walkthrough: {
+      src: adiCoTour,
+      poster: adiCoPoster,
+      duration: '0:38',
+      description: 'The Adi Co. website on a laptop, from the cover and five albums through the full-screen photo viewer to the booking form.',
+    },
     name: 'The Adi Co.',
-    summary: 'A website for a wedding photographer in Seremban, KL and Selangor. It reads like a wedding album, from engagement to maternity.',
-    points: [
-      'Planned the look around the photographer’s brand, with black and white from the logo and a layout like a photo album',
-      'Couples can open album photos full screen, then swipe on a phone or use the arrow keys on a computer',
-      'The enquiry form opens WhatsApp with the date, type of event and venue already filled in',
-      'Each photo is saved in several sizes, so phones download a small one and large screens stay sharp',
-    ],
+    summary: 'The objective was to give a wedding photographer one place to show their work, so couples can browse real wedding albums and send a booking enquiry on WhatsApp in a few taps.',
     stack: ['HTML5', 'CSS', 'JavaScript', 'UI/UX Design', 'Cloudflare Pages'],
     links: [
       { label: 'Visit the website', url: 'https://theadico.pages.dev/' },
@@ -63,13 +57,7 @@ const projects = [
     imageAlt: 'Four June’s Parcel screens: empty list, adding a parcel, parcel details and a filtered list',
     imageColor: '#d48ca3',
     name: 'June’s Parcel',
-    summary: 'A web app that keeps orders from TikTok, Shopee and other online shops in one place, so shoppers don’t miss a delivery.',
-    points: [
-      'Helped develop a progressive web app (PWA) where shoppers record orders and update each parcel’s status',
-      'Helped build search by item name or parcel number, with shop and status filters that work together',
-      'Stored order records and photos separately, and kept them linked during backup and recovery',
-      'Used automated tests to check that parcel numbers stay correct after a deletion or a restored backup',
-    ],
+    summary: 'The objective was to keep orders from TikTok, Shopee and other online shops in one place, so shoppers can see each parcel’s status and don’t miss a delivery. I helped develop the app.',
     stack: ['JavaScript', 'HTML5', 'CSS', 'PWA', 'IndexedDB'],
   },
   {
@@ -77,13 +65,7 @@ const projects = [
     imageAlt: 'Four 313A kg screens: home, private progress, family group and consistency challenge',
     imageColor: '#86b39b',
     name: '313A kg',
-    summary: 'A weekly weight tracker for a private group of friends and family. It’s a web app that installs on a phone like a normal app.',
-    points: [
-      'Planned the features and privacy rules: members see each other’s latest weight, but goals, history and charts stay private',
-      'Members join with a one-time invitation link and sign in with Google',
-      'A friendly challenge ranks members by on-time check-ins, never by weight',
-      'Automated tests check privacy, sign-in and scoring',
-    ],
+    summary: 'The objective was to help a private group of friends and family check in on their weight every week, with a friendly challenge that rewards being on time, never the number on the scale.',
     stack: ['JavaScript', 'Node.js', 'PWA', 'Turso', 'Google Sign-In', 'Vercel'],
   },
   {
