@@ -22,8 +22,8 @@ const App = () => (
       <Experience />
       <Projects />
       <Achievements />
-      <Contact />
       <Skills />
+      <Contact />
     </main>
     <Footer />
   </>
