@@ -1,9 +1,10 @@
 import React, { useRef, useState } from 'react';
+import PhoneTour from './PhoneTour';
 import VideoPreviews from './VideoPreviews';
 import './ProjectCard.css';
 
 const ProjectCard = ({
-  image, imageAlt, imageColor, walkthrough, videos, name, summary, points, stack, links,
+  image, imageAlt, imageColor, walkthrough, tour, videos, name, summary, points, stack, links,
 }) => {
   const player = useRef(null);
   const [started, setStarted] = useState(false);
@@ -93,6 +94,8 @@ const ProjectCard = ({
             </button>
           )}
         </div>
+      ) : tour ? (
+        <PhoneTour {...tour} />
       ) : videos ? (
         <VideoPreviews videos={videos} />
       ) : (

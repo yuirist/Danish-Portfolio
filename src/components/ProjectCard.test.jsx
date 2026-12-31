@@ -6,9 +6,9 @@ import Projects from '../pages/Projects';
 test('The Adi Co. has a video instead of a screenshot and waits for a visitor to play the video', () => {
   const { container } = render(<Projects />);
   const video = screen.getByLabelText(/The Adi Co. website/);
-  expect(container.querySelectorAll('video')).toHaveLength(1);
-  // The other project without a screenshot is YUIRIST, which shows its YouTube videos.
-  expect(container.querySelectorAll('.project-image img')).toHaveLength(screen.getAllByRole('article').length - 2);
+  expect(container.querySelectorAll('.project-video video')).toHaveLength(1);
+  // The other projects without a screenshot are OrthoQ, which plays in a phone, and YUIRIST, which shows its YouTube videos.
+  expect(container.querySelectorAll('.project-image img')).toHaveLength(screen.getAllByRole('article').length - 3);
   expect(video).toHaveAttribute('preload', 'none');
   expect(video).toHaveAttribute('playsinline');
   expect(video).not.toHaveAttribute('autoplay');

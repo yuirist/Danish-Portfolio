@@ -2,7 +2,7 @@ import React from 'react';
 import './Projects.css';
 import ProjectCard from '../components/ProjectCard';
 import { youtube, yuirist } from '../profileLinks';
-import orthoqImage from '../assets/orthoqqq.jpg';
+import orthoqTour from './orthoqTour';
 import vintradeImage from '../assets/vintrade.jpg';
 import adiCoTour from '../assets/theadico-tour.mp4';
 import adiCoPoster from '../assets/theadico-tour.webp';
@@ -15,24 +15,16 @@ import pasilyoCover from '../assets/yuirist-pasilyo.webp';
 
 // imageColor is the background colour of the screenshot itself, or the colour to
 // show behind a screenshot that has no background.
+// tour replaces the screenshot with a phone that plays the app step by step.
 // videos replaces the screenshot with previews of YouTube videos. id is the last
 // part of the video's youtu.be link.
 // points is optional: a list of short facts, shown as bullet points.
 // links is optional: a list of { label, url }, shown as buttons.
 const projects = [
   {
-    image: orthoqImage,
-    imageAlt: 'Four OrthoQ screens: patient login, home, choosing a doctor and registration',
-    imageColor: '#b4b4b4',
+    tour: orthoqTour,
     name: 'OrthoQ',
-    summary: 'My final-year project: an appointment app for orthopaedic outpatients, based on the manual booking process at Hospital Kajang.',
-    points: [
-      'Built a chatbot that checks the clinic’s FAQs first, then uses Google Gemini for step-by-step guidance',
-      'Added specialist suggestions from symptoms described in English or Malay, with the reason shown',
-      'Added referral letter upload, real-time doctor availability and rescheduling with staff approval',
-      'Added email updates about rescheduling, and alerts when a doctor is delayed',
-      'Designed and tested an easy-to-use interface for patients, staff and doctors',
-    ],
+    summary: 'The objective was to replace manual booking at Hospital Kajang’s orthopaedic clinic with a mobile app, so patients can book, follow and change their appointments without visiting or calling the department. This was my final-year project.',
     stack: ['Flutter', 'Dart', 'Firebase', 'Google Gemini', 'UI/UX Design'],
   },
   {
