@@ -3,7 +3,7 @@ import './Projects.css';
 import ProjectCard from '../components/ProjectCard';
 import orthoqImage from '../assets/orthoqqq.jpg';
 import vintradeImage from '../assets/vintrade.jpg';
-import juneParcelImage from '../assets/juneparcel.webp';
+import adiCoImage from '../assets/theadico.webp';
 import weightTrackerImage from '../assets/313akg.webp';
 import yuiristImage from '../assets/yuirist.png';
 
@@ -40,18 +40,21 @@ const projects = [
     stack: ['Flutter', 'Firebase', 'Mobile Development', 'UI/UX Design'],
   },
   {
-    image: juneParcelImage,
-    imageAlt: 'Four June’s Parcel screens: empty list, adding a parcel, parcel details and a filtered list',
-    imageColor: '#d48ca3',
-    name: 'June’s Parcel',
-    summary: 'A web app that keeps orders from TikTok, Shopee and other online shops in one place, so shoppers don’t miss a delivery.',
+    image: adiCoImage,
+    imageAlt: 'The Adi Co. website: the cover on a computer, with a bride and groom in a dark hall, and the enquiry form on a phone',
+    imageColor: '#74746c',
+    name: 'The Adi Co.',
+    summary: 'A website for a wedding photographer in Seremban, KL and Selangor. It reads like a wedding album, from engagement to maternity.',
     points: [
-      'Helped develop a progressive web app (PWA) where shoppers record orders and update each parcel’s status',
-      'Helped build search by item name or parcel number, with shop and status filters that work together',
-      'Stored order records and photos separately, and kept them linked during backup and recovery',
-      'Used automated tests to check that parcel numbers stay correct after a deletion or a restored backup',
+      'Planned the look around the photographer’s brand, with black and white from the logo and a layout like a photo album',
+      'Couples can open album photos full screen, then swipe on a phone or use the arrow keys on a computer',
+      'The enquiry form opens WhatsApp with the date, type of event and venue already filled in',
+      'Each photo is saved in several sizes, so phones download a small one and large screens stay sharp',
     ],
-    stack: ['JavaScript', 'HTML5', 'CSS', 'PWA', 'IndexedDB'],
+    stack: ['HTML5', 'CSS', 'JavaScript', 'UI/UX Design', 'Cloudflare Pages'],
+    links: [
+      { label: 'Visit the website', url: 'https://theadico.pages.dev/' },
+    ],
   },
   {
     image: weightTrackerImage,
