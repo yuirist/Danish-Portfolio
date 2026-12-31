@@ -3,12 +3,13 @@ import './PhoneTour.css';
 import onFirstView from './onFirstView';
 import prefersLessMotion from './prefersLessMotion';
 
-// A phone that plays a silent recording of an app, next to a list of its steps.
-// Each step is { at, title, text }, where at is its second in the video. glow is
-// the colour of the light behind the phone. The video starts by itself when it
-// comes into view and pauses when it leaves.
+// A phone that plays a silent recording of an app, with a string under it that
+// has a dot for each step, and the buttons of the video. Each step is
+// { at, title }, where at is its second in the video. glow is the colour of the
+// light behind the phone. The video starts by itself when it comes into view and
+// pauses when it leaves.
 const PhoneTour = ({
-  src, poster, glow, description, heading, steps,
+  src, poster, glow, description, steps, name,
 }) => {
   const tour = useRef(null);
   const video = useRef(null);
@@ -85,68 +86,62 @@ const PhoneTour = ({
   };
 
   return (
-    <div className={playing ? 'tour is-playing' : 'tour'} ref={tour} style={{ '--glow': glow }}>
-      <div className="tour-phone">
-        <video
-          ref={video}
-          src={src}
-          poster={poster}
-          aria-label={description}
-          muted
-          loop
-          playsInline
-          preload="none"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onTimeUpdate={follow}
-        />
-        {/* Pointing at the screen also plays and pauses. The buttons below do the same for the keyboard. */}
-        <button type="button" className="tour-screen" onClick={toggle} tabIndex={-1} aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d={playing ? 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z' : 'M8 5.2v13.6L19 12z'} />
-          </svg>
-        </button>
-      </div>
-
-      <div className="tour-guide">
-        <p className="tour-heading">{heading}</p>
-        <ol className="tour-steps">
-          {steps.map(({ title, text }, step) => (
+    <>
+      <div className={playing ? 'tour is-playing' : 'tour'} ref={tour} style={{ '--glow': glow }}>
+        <div className="tour-phone">
+          <video
+            ref={video}
+            src={src}
+            poster={poster}
+            aria-label={description}
+            muted
+            loop
+            playsInline
+            preload="none"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onTimeUpdate={follow}
+          />
+          {/* Pointing at the screen also plays and pauses. The button below does the same for the keyboard. */}
+          <button type="button" className="tour-screen" onClick={toggle} tabIndex={-1} aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d={playing ? 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z' : 'M8 5.2v13.6L19 12z'} />
+            </svg>
+          </button>
+        </div>
+        <ol className="tour-steps" aria-label={`Steps in the ${name} video`}>
+          {steps.map(({ title }, step) => (
             <li key={title} className={stateOf(step)}>
-              <button type="button" onClick={() => goTo(step)} aria-current={step === current ? 'step' : undefined}>
-                <b>{title}</b>
-                <span>{text}</span>
-              </button>
+              <button
+                type="button"
+                title={title}
+                aria-label={title}
+                aria-current={step === current ? 'step' : undefined}
+                onClick={() => goTo(step)}
+              />
             </li>
           ))}
         </ol>
-        {/* All texts share one place, so it is always as tall as the longest and nothing moves. */}
-        <div className="tour-now" aria-hidden="true">
-          {steps.map(({ title, text }, step) => (
-            <p key={title} className={step === current ? 'is-shown' : ''}>
-              <b>{title}</b>
-              {text}
-            </p>
-          ))}
-        </div>
-        <div className="tour-buttons">
-          <button type="button" className="tour-button" onClick={toggle} aria-label={`${playing ? 'Pause' : 'Play'}: ${heading}`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={playing ? 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z' : 'M8 5.2v13.6L19 12z'} />
-            </svg>
-            {playing ? 'Pause' : 'Play'}
-          </button>
-          {canFillScreen && (
-            <button type="button" className="tour-button" onClick={openFullScreen} aria-label={`Full screen: ${heading}`}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 10V4h6v2H6v4zm10-6h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z" />
-              </svg>
-              Full screen
-            </button>
-          )}
-        </div>
+        <p className="tour-now" aria-hidden="true">{steps[current].title}</p>
       </div>
-    </div>
+
+      <div className="tour-buttons">
+        <button type="button" className="tour-button" onClick={toggle} aria-label={`${playing ? 'Pause' : 'Play'} the ${name} video`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={playing ? 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z' : 'M8 5.2v13.6L19 12z'} />
+          </svg>
+          {playing ? 'Pause' : 'Play'}
+        </button>
+        {canFillScreen && (
+          <button type="button" className="tour-button" onClick={openFullScreen} aria-label={`Full screen ${name} video`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10V4h6v2H6v4zm10-6h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z" />
+            </svg>
+            Full screen
+          </button>
+        )}
+      </div>
+    </>
   );
 };
 

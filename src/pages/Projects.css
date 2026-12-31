@@ -1,5 +1,13 @@
+/* The phone apps stand in pairs. Every other project takes the whole row. */
 .project-list {
   display: grid;
-  gap: var(--space-l);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4rem var(--space-s);
   margin-top: 2.5rem;
+}
+
+@media (width <= 640px) {
+  .project-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

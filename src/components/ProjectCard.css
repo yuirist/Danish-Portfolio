@@ -1,5 +1,6 @@
 .project {
   display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
   gap: var(--space-m);
 }
@@ -34,8 +35,8 @@
 
 .project-video {
   position: relative;
-  align-self: center;
-  aspect-ratio: 16 / 9;
+  display: grid;
+  align-items: center;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: #171615;
@@ -44,7 +45,7 @@
 .project-video video {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: inherit;
 }
 
@@ -56,45 +57,19 @@ body:has(.project-video.is-expanded) {
   overflow: hidden;
 }
 
+/* The panel keeps its height while the video fills the window. */
+.project-video.is-expanded {
+  aspect-ratio: 16 / 9;
+}
+
 .project-video.is-expanded video {
   position: fixed;
   inset: 0;
   z-index: 30;
+  height: 100%;
   background: var(--black);
   border-radius: 0;
   object-fit: contain;
-}
-
-/* An upright phone needs a taller panel, but one that still fits on the screen.
-   The panel has the same colour as the background in the video, so the edges of
-   the video don't show. */
-.project-video.is-phone {
-  width: 100%;
-  min-height: 26rem;
-  max-height: 85vh;
-  aspect-ratio: 7 / 6;
-}
-
-.project-video.is-phone,
-.project-video.is-phone video {
-  background: #171717;
-}
-
-/* Some browsers draw a thin light line where the video ends. These two strips,
-   in the colour of the panel, cover the left and right ends of the video. They
-   stop above the player's controls, or they would cut through the progress bar. */
-.project-video.is-phone::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  left: 50%;
-  height: 100%;
-  aspect-ratio: 524 / 924;
-  transform: translateX(-50%);
-  border: solid #171717;
-  border-width: 0 4px;
-  clip-path: inset(0 0 7rem);
-  pointer-events: none;
 }
 
 .project-close {
@@ -161,10 +136,6 @@ body:has(.project-video.is-expanded) {
 }
 
 @media (width <= 580px) {
-  .project-video.is-phone {
-    aspect-ratio: 9 / 16;
-  }
-
   button.project-play {
     padding: 0;
   }
@@ -192,15 +163,24 @@ body:has(.project-video.is-expanded) {
 }
 
 .project-text {
-  padding-block: 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-text .project-kind {
+  margin-top: 0;
+  color: var(--amber);
+  font-size: 1rem;
 }
 
 .project-text h3 {
+  margin-top: 0.25rem;
   font-size: 2rem;
 }
 
 .project-text p {
   margin-top: 0.75rem;
+  text-wrap: pretty; /* stylelint-disable-line csstree/validator -- too new for this linter */
 }
 
 .project-points {
@@ -244,13 +224,46 @@ body:has(.project-video.is-expanded) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+/* A phone app takes half a row: the phone on the left, and next to it the text,
+   with the buttons of the video in line with the bottom of the phone. */
+.project.is-app {
+  grid-column: auto;
+  grid-template: "phone text" 1fr "phone buttons" auto / 15.5rem minmax(0, 1fr);
+  gap: 1.5rem 1.75rem;
+}
+
+.is-app .tour {
+  grid-area: phone;
+}
+
+.is-app .tour-buttons {
+  grid-area: buttons;
+}
+
+.is-app .project-text {
+  grid-area: text;
 }
 
 @media (width <= 1100px) {
   .project {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
+  }
+}
+
+/* The text of an app goes under its phone where half a row is too narrow for both. */
+@media (width <= 1180px) {
+  .project.is-app {
+    grid-template: "phone" auto "buttons" auto "text" 1fr / minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .is-app .tour-buttons {
+    justify-content: center;
   }
 }
 

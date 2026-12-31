@@ -7,21 +7,31 @@ import Projects from '../pages/Projects';
 
 const card = (name) => within(screen.getByRole('heading', { name }).closest('article'));
 
-test.each([
-  ['The Adi Co.', /The Adi Co. website on a laptop/],
-  ['June’s Parcel', /The June’s Parcel app on a phone/],
-  ['313A kg', /The 313A kg app on a phone/],
-])('%s has a video instead of a screenshot and waits for a visitor to play the video', (name, description) => {
+test('the phone apps come first, in pairs, and the other projects take the whole row', () => {
+  const { container } = render(<Projects />);
+  const names = (cards) => [...cards].map((item) => within(item).getByRole('heading').textContent);
+  expect(names(container.querySelectorAll('.project'))).toEqual(['OrthoQ', 'VINTRADE', '313A kg', 'June’s Parcel', 'The Adi Co.', 'YUIRIST']);
+  expect(names(container.querySelectorAll('.project.is-app'))).toEqual(['OrthoQ', 'VINTRADE', '313A kg', 'June’s Parcel']);
+});
+
+test.each(['OrthoQ', 'VINTRADE', '313A kg', 'June’s Parcel'])('%s plays in a phone, with steps to choose from', (name) => {
   render(<Projects />);
-  const video = card(name).getByLabelText(description);
-  expect(card(name).queryByRole('img')).not.toBeInTheDocument();
+  expect(card(name).getByLabelText(new RegExp(`The ${name} app on a phone`))).toHaveAttribute('poster', expect.stringContaining('.webp'));
+  expect(within(card(name).getByRole('list', { name: `Steps in the ${name} video` })).getAllByRole('button').length).toBeGreaterThan(6);
+  expect(card(name).getByRole('button', { name: `Play the ${name} video` })).toBeInTheDocument();
+});
+
+test('The Adi Co. has a video instead of a screenshot and waits for a visitor to play it', () => {
+  render(<Projects />);
+  const video = card('The Adi Co.').getByLabelText(/The Adi Co. website on a laptop/);
+  expect(card('The Adi Co.').queryByRole('img')).not.toBeInTheDocument();
   expect(video).toHaveAttribute('preload', 'none');
   expect(video).toHaveAttribute('playsinline');
   expect(video).not.toHaveAttribute('autoplay');
   expect(video).toHaveAttribute('poster', expect.stringContaining('.webp'));
 
   video.play = jest.fn().mockResolvedValue();
-  fireEvent.click(card(name).getByRole('button', { name: /Play walkthrough/ }));
+  fireEvent.click(card('The Adi Co.').getByRole('button', { name: /Play walkthrough/ }));
   expect(video.play).toHaveBeenCalledTimes(1);
   expect(video).toHaveFocus();
   expect(video.controls).toBe(true);

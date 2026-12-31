@@ -4,15 +4,15 @@ import '@testing-library/jest-dom';
 import PhoneTour from './PhoneTour';
 
 const steps = [
-  { at: 0, title: 'Sign in', text: 'First text' },
-  { at: 4, title: 'Book a visit', text: 'Second text' },
-  { at: 10, title: 'Follow the visit', text: 'Third text' },
+  { at: 0, title: 'Sign in' },
+  { at: 4, title: 'Book a visit' },
+  { at: 10, title: 'Follow the visit' },
 ];
 
 const show = () => {
   const play = jest.fn().mockResolvedValue();
   window.HTMLMediaElement.prototype.play = play;
-  render(<PhoneTour src="app.mp4" poster="app.webp" description="The app" heading="How it works" steps={steps} />);
+  render(<PhoneTour src="app.mp4" poster="app.webp" description="The app" name="Clinic" steps={steps} />);
   return { video: screen.getByLabelText('The app'), play };
 };
 
@@ -27,7 +27,7 @@ test('the video waits for the visitor when their device asks for less motion', (
   window.matchMedia = () => ({ matches: true });
   const { play } = show();
   expect(play).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole('button', { name: 'Play: How it works' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Play the Clinic video' }));
   expect(play).toHaveBeenCalledTimes(1);
 });
 
@@ -51,7 +51,7 @@ test('full screen shows the browser’s own controls until it closes', () => {
   document.fullscreenEnabled = true;
   const { video } = show();
   video.requestFullscreen = jest.fn().mockResolvedValue();
-  fireEvent.click(screen.getByRole('button', { name: 'Full screen: How it works' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Full screen Clinic video' }));
   expect(video.requestFullscreen).toHaveBeenCalledTimes(1);
 
   document.fullscreenElement = video;

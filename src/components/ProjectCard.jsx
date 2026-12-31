@@ -4,7 +4,7 @@ import VideoPreviews from './VideoPreviews';
 import './ProjectCard.css';
 
 const ProjectCard = ({
-  image, imageAlt, imageColor, walkthrough, tour, videos, name, summary, points, stack, links,
+  image, imageAlt, imageColor, walkthrough, tour, videos, kind, name, summary, points, stack, links,
 }) => {
   const player = useRef(null);
   const [started, setStarted] = useState(false);
@@ -40,10 +40,10 @@ const ProjectCard = ({
   };
 
   return (
-    <article className="project">
+    <article className={tour ? 'project is-app' : 'project'}>
       {walkthrough ? (
         <div
-          className={`project-video${walkthrough.phone ? ' is-phone' : ''}${expanded ? ' is-expanded' : ''}`}
+          className={expanded ? 'project-video is-expanded' : 'project-video'}
           onKeyDown={(event) => {
             if (event.key === 'Escape') setExpanded(false);
           }}
@@ -95,7 +95,7 @@ const ProjectCard = ({
           )}
         </div>
       ) : tour ? (
-        <PhoneTour {...tour} />
+        <PhoneTour {...tour} name={name} />
       ) : videos ? (
         <VideoPreviews videos={videos} />
       ) : (
@@ -104,6 +104,7 @@ const ProjectCard = ({
         </div>
       )}
       <div className="project-text">
+        <p className="project-kind">{kind}</p>
         <h3>{name}</h3>
         <p>{summary}</p>
         {points && (
