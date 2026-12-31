@@ -1,15 +1,6 @@
 import React from 'react';
 import './About.css';
 
-const softSkills = [
-  'Leadership',
-  'Teamwork',
-  'Communication',
-  'Problem solving',
-  'Time management',
-  'Adaptability',
-];
-
 const About = () => (
   <section className="section section-head wrap" id="about">
     <h2>About</h2>
@@ -30,10 +21,6 @@ const About = () => (
         In my free time, I film and edit videos and play fingerstyle guitar. I
         share my covers on my YouTube channel, Yuirist.
       </p>
-      <h3 className="soft-skills-title">Soft skills</h3>
-      <ul className="soft-skills">
-        {softSkills.map((skill) => <li key={skill}>{skill}</li>)}
-      </ul>
     </div>
   </section>
 );

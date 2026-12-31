@@ -12,8 +12,9 @@ const Contact = () => (
     <h2 className="contact-title">Let&apos;s build something together.</h2>
     <div className="contact-body">
       <p className="lead">
-        I&apos;m always interested in multimedia, video editing, mobile
-        development, Flutter, UI/UX design and content creation.
+        I am a software developer and videographer available for freelance
+        website builds, mobile &amp; web apps, AI automation and content
+        creation. Let&apos;s connect.
       </p>
       <ul className="contact-links">
         {socials.map(({
