@@ -1,6 +1,7 @@
 import React from 'react';
 import './App.css';
 import NavBar from './components/NavBar';
+import Divider from './components/Divider';
 import Footer from './components/Footer';
 import Hero from './pages/Hero';
 import Education from './pages/Education';
@@ -16,9 +17,13 @@ const App = () => (
     <main>
       <Hero />
       <Education />
+      <Divider />
       <Experience />
+      <Divider />
       <Projects />
+      <Divider />
       <Skills />
+      <Divider />
       <Contact />
     </main>
     <Footer />

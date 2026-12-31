@@ -3,6 +3,7 @@ import './Education.css';
 import onFirstView from '../components/onFirstView';
 import prefersLessMotion from '../components/prefersLessMotion';
 import stringPath from '../components/stringPath';
+import useRing from '../components/useRing';
 import { ReactComponent as SdarCampus } from '../assets/campus-sdar.svg';
 import { ReactComponent as KmmCampus } from '../assets/campus-kmm.svg';
 import { ReactComponent as UthmCampus } from '../assets/campus-uthm.svg';
@@ -46,7 +47,6 @@ const schools = [
 
 const LAST = schools.length - 1;
 const REST_MS = 2200;
-const RING_SECONDS = 2;
 
 const Education = () => {
   // Before the map is on screen, stop is -1: every light is off and the marker
@@ -55,10 +55,9 @@ const Education = () => {
   const map = useRef();
   const marker = useRef();
   const tabs = useRef([]);
-  const strings = useRef([]);
+  const [strings, ring] = useRing(10, 5);
   const stopWaiting = useRef();
   const timers = useRef([]);
-  const frame = useRef();
   const touch = useRef();
 
   const here = Math.max(stop, 0);
@@ -80,25 +79,14 @@ const Education = () => {
     return () => {
       stopWaiting.current();
       timers.current.forEach(clearTimeout);
-      cancelAnimationFrame(frame.current);
     };
   }, []);
 
   // The string rings where the marker lands, like the strings on the first screen.
-  const ring = () => {
+  const land = () => {
     const string = strings.current[0].getBoundingClientRect();
     const face = marker.current.getBoundingClientRect();
-    const at = (face.left + face.width / 2 - string.left) / string.width;
-    const start = performance.now();
-    const draw = (now) => {
-      const seconds = Math.max(0, now - start) / 1000;
-      const done = seconds > RING_SECONDS;
-      const path = stringPath(10, done ? null : { at, size: 5 }, seconds);
-      strings.current.forEach((line) => line.setAttribute('d', path));
-      if (!done) frame.current = requestAnimationFrame(draw);
-    };
-    cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(draw);
+    ring((face.left + face.width / 2 - string.left) / string.width);
   };
 
   // CSS moves the marker sideways. This adds the drop at the start and one hop
@@ -116,7 +104,7 @@ const Education = () => {
         { transform: `translateY(-3rem) rotate(${tilt}deg)`, easing: 'cubic-bezier(0.6, 0, 0.8, 0.4)' },
         { transform: 'none' },
       ], { duration: walkMs / hops, iterations: hops });
-    animation.onfinish = ring;
+    animation.onfinish = land;
     // from, hops and walkMs always change together with stop.
   }, [from, stop, hops, walkMs]);
 
