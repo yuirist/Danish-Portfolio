@@ -117,6 +117,15 @@ a {
   gap: 1.5rem var(--space-m);
 }
 
+/* Heading on the left, a short hint on the right. */
+.section-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem var(--space-m);
+}
+
 .lead {
   font-size: var(--text-m);
   line-height: 1.5;

@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Education.css';
+import onFirstView from '../components/onFirstView';
+import prefersLessMotion from '../components/prefersLessMotion';
 import stringPath from '../components/stringPath';
 import { ReactComponent as SdarCampus } from '../assets/campus-sdar.svg';
 import { ReactComponent as KmmCampus } from '../assets/campus-kmm.svg';
@@ -46,8 +48,6 @@ const LAST = schools.length - 1;
 const REST_MS = 2200;
 const RING_SECONDS = 2;
 
-const prefersLessMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 const Education = () => {
   // Before the map is on screen, stop is -1: every light is off and the marker
   // is hidden.
@@ -56,7 +56,7 @@ const Education = () => {
   const marker = useRef();
   const tabs = useRef([]);
   const strings = useRef([]);
-  const watcher = useRef();
+  const stopWaiting = useRef();
   const timers = useRef([]);
   const frame = useRef();
   const touch = useRef();
@@ -74,14 +74,11 @@ const Education = () => {
       walkTo(LAST);
       return undefined;
     }
-    watcher.current = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      watcher.current.disconnect();
+    stopWaiting.current = onFirstView(map.current, 0.7, () => {
       timers.current = schools.map((_, i) => setTimeout(() => walkTo(i), i * REST_MS));
-    }, { threshold: 0.7 });
-    watcher.current.observe(map.current);
+    });
     return () => {
-      watcher.current.disconnect();
+      stopWaiting.current();
       timers.current.forEach(clearTimeout);
       cancelAnimationFrame(frame.current);
     };
@@ -125,7 +122,7 @@ const Education = () => {
 
   const choose = (next) => {
     if (next < 0 || next > LAST) return;
-    watcher.current?.disconnect();
+    stopWaiting.current?.();
     timers.current.forEach(clearTimeout);
     walkTo(next);
   };
@@ -159,7 +156,7 @@ const Education = () => {
 
   return (
     <section className="section wrap" id="education">
-      <div className="journey-head">
+      <div className="section-top">
         <h2>Education</h2>
         <p className="muted">
           Follow my path from school to university. Choose a building, or press Next.

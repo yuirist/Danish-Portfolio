@@ -20,10 +20,10 @@ const App = () => (
       <About />
       <Education />
       <Experience />
-      <Skills />
       <Projects />
       <Achievements />
       <Contact />
+      <Skills />
     </main>
     <Footer />
   </>

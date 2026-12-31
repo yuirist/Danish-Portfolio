@@ -1,65 +1,57 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Skills.css';
-import HTML from '../assets/html.png';
-import Flutter from '../assets/flutter.png';
-import VSCode from '../assets/vscode.png';
-import Figma from '../assets/figma.png';
-import GitLogo from '../assets/git.png';
-import GitHubLogo from '../assets/github.png';
-import GMeet from '../assets/meet.png';
-import Zoom from '../assets/zoom.webp';
-import Canva from '../assets/canva.png';
-import CSS from '../assets/css.png';
-import JavaScript from '../assets/javascript.png';
-import MySql from '../assets/mysqll.png';
-import Firebase from '../assets/firebase.png';
-import Teams from '../assets/TEAMS.png';
-import Android from '../assets/androidstudio.png';
-import Drawio from '../assets/drawio.png';
-import Discord from '../assets/discord.png';
-import Kotlin from '../assets/Kotlin_Icon.svg.png';
+import DotLogo from '../components/DotLogo';
+import DotStage from '../components/DotStage';
+import { logoDots } from '../components/logoDots';
+import skillLogos from './skillLogos';
 
-// Laid out like guitar tab, which has six lines: keep this at six groups.
-const groups = [
-  { name: 'Mobile', tools: { Flutter, Kotlin } },
-  { name: 'Front-end', tools: { JavaScript, HTML5: HTML, CSS3: CSS } },
-  { name: 'Back-end', tools: { MySQL: MySql, Firebase } },
-  { name: 'Design', tools: { Figma, Canva, 'draw.io': Drawio } },
-  {
-    name: 'Dev tools',
-    tools: {
-      Git: GitLogo, GitHub: GitHubLogo, 'VS Code': VSCode, 'Android Studio': Android,
-    },
-  },
-  {
-    name: 'Communication',
-    tools: {
-      Discord, 'Microsoft Teams': Teams, 'Google Meet': GMeet, Zoom,
-    },
-  },
-];
+const skills = [
+  { id: 'flutter', name: 'Flutter', use: 'Mobile apps at XeerSoft, and my own OrthoQ and VINTRADE.' },
+  { id: 'kotlin', name: 'Kotlin', use: 'Native Android apps.' },
+  { id: 'javascript', name: 'JavaScript', use: 'This website, The Adi Co. and 313A kg.' },
+  { id: 'html5', name: 'HTML5', use: 'The structure of my websites.' },
+  { id: 'css3', name: 'CSS3', use: 'The layout, colours and movement of my websites.' },
+  { id: 'mysql', name: 'MySQL', use: 'Databases for websites.' },
+  { id: 'firebase', name: 'Firebase', use: 'Sign-in, data and files in OrthoQ and VINTRADE.' },
+  { id: 'figma', name: 'Figma', use: 'Designing screens before I build them.' },
+  { id: 'canva', name: 'Canva', use: 'Slides and graphics.' },
+  { id: 'claude', name: 'Claude', use: 'Planning, writing and checking code with AI.' },
+  { id: 'codex', name: 'Codex', use: 'Writing code with AI.' },
+  { id: 'openbot', name: 'OpenBot', use: 'AI agents that help with my projects.' },
+].map((skill) => ({ ...skill, dots: logoDots(skillLogos[skill.id]) }));
 
-const Skills = () => (
-  <section className="section wrap" id="skills">
-    <h2>Skills</h2>
-    <div className="tab">
-      {groups.map(({ name, tools }) => (
-        <div className="tab-row" key={name}>
-          <h3>{name}</h3>
-          <ul>
-            {Object.entries(tools).map(([tool, icon]) => (
-              <li key={tool}>
-                <span>
-                  <img src={icon} alt="" className={icon === MySql ? 'dark-icon' : undefined} />
-                  {tool}
-                </span>
-              </li>
-            ))}
-          </ul>
+const MOST_DOTS = Math.max(...skills.map(({ dots }) => dots.length));
+
+const Skills = () => {
+  const [picked, setPicked] = useState(skills[0]);
+
+  return (
+    <section className="section wrap" id="skills">
+      <div className="section-top">
+        <h2>Skills</h2>
+        <p className="muted">Press any logo to see where I use it.</p>
+      </div>
+      <div className="skills">
+        <div className="skill-picked">
+          <DotStage dots={picked.dots} count={MOST_DOTS} />
+          <div aria-live="polite">
+            <h3>{picked.name}</h3>
+            <p className="muted">{picked.use}</p>
+          </div>
         </div>
-      ))}
-    </div>
-  </section>
-);
+        <ul className="skill-grid">
+          {skills.map((skill) => (
+            <li key={skill.id}>
+              <button type="button" aria-pressed={skill === picked} onClick={() => setPicked(skill)}>
+                <DotLogo dots={skill.dots} />
+                {skill.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};
 
 export default Skills;

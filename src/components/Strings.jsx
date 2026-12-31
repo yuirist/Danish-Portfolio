@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import pluckSound from './pluckSound';
+import prefersLessMotion from './prefersLessMotion';
 import stringPath from './stringPath';
 import './Strings.css';
 
@@ -42,7 +43,7 @@ const Strings = () => {
 
   const pluckString = (index, at, size, withSound = soundOn) => {
     if (withSound) pluckSound(STRINGS[index].note);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersLessMotion()) return;
     plucks.current[index] = {
       at: Math.min(Math.max(at, 0.05), 0.95),
       size,
